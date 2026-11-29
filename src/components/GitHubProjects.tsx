@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  FolderGit2,
+  BookOpen,
   ExternalLink,
   Star,
   GitBranch,
   CheckCircle2,
   Code2,
+  ArrowRight,
 } from 'lucide-react';
 import { GITHUB_PROJECTS, type GitHubProject } from '../data/projects';
 import { PROFILE } from '../data/profile';
@@ -52,6 +53,9 @@ export default function GitHubProjects() {
             );
             return {
               id: r.id,
+              slug: curated?.slug,
+              courseUrl: curated?.courseUrl,
+              courseLabel: curated?.courseLabel,
               name: r.name,
               description:
                 curated?.description ||
@@ -107,7 +111,7 @@ export default function GitHubProjects() {
             >
               @{PROFILE.githubUsername}
             </a>
-            —kept separate from company work.
+            —each mapped into a guided course page you can step through.
           </p>
         </div>
 
@@ -151,11 +155,8 @@ export default function GitHubProjects() {
       {/* GitHub Repo Cards */}
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {visibleRepos.map((repo) => (
-          <a
+          <article
             key={repo.id}
-            href={repo.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
             className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-6 transition hover:-translate-y-1 hover:border-[var(--border-glow)] hover:shadow-xl"
           >
             <div>
@@ -169,13 +170,28 @@ export default function GitHubProjects() {
                     <Star className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
                     {repo.stargazers_count}
                   </span>
-                  <ExternalLink className="h-3.5 w-3.5 transition group-hover:text-[var(--accent-cyan)]" />
+                  <a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`View ${repo.name} on GitHub`}
+                    className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-2 py-0.5 text-[var(--text-secondary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+                  >
+                    GitHub <ExternalLink className="h-3 w-3" />
+                  </a>
                 </div>
               </div>
 
-              <h3 className="font-mono text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)]">
-                {repo.name}
-              </h3>
+              <a
+                href={repo.courseUrl || repo.html_url}
+                target={repo.courseUrl ? undefined : '_blank'}
+                rel={repo.courseUrl ? undefined : 'noopener noreferrer'}
+                className="block"
+              >
+                <h3 className="font-mono text-lg font-bold text-[var(--text-primary)] transition group-hover:text-[var(--accent-cyan)]">
+                  {repo.name}
+                </h3>
+              </a>
 
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {repo.description}
@@ -196,19 +212,47 @@ export default function GitHubProjects() {
               )}
             </div>
 
-            {repo.tags.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-3.5">
-                {repo.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
-                  >
-                    {tag}
+            <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
+              {repo.tags.length > 0 && (
+                <div className="mb-4 flex flex-wrap gap-1.5">
+                  {repo.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {repo.courseUrl ? (
+                <a
+                  href={repo.courseUrl}
+                  className="flex w-full items-center justify-between rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-[var(--accent-cyan)] transition hover:border-[var(--border-glow)] hover:bg-cyan-500/20"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <BookOpen className="h-4 w-4" />
+                    Open Course Guide
                   </span>
-                ))}
-              </div>
-            )}
-          </a>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs">
+                    {repo.courseLabel || 'Lessons'}
+                    <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              ) : (
+                <a
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:border-[var(--border-glow)] hover:text-[var(--text-primary)]"
+                >
+                  <span>Explore Repository</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          </article>
         ))}
       </div>
     </section>

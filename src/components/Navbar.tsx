@@ -27,7 +27,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <a href="#top" className="flex items-center gap-3">
+        <a href="/#top" className="flex items-center gap-3">
           <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-emerald)] animate-signal" />
           <span className="font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
             {PROFILE.name}
@@ -38,16 +38,16 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-[var(--text-secondary)] md:flex">
-          <a href="#work" className="transition hover:text-[var(--text-primary)]">
+          <a href="/#work" className="transition hover:text-[var(--text-primary)]">
             Work
           </a>
-          <a href="#architecture" className="transition hover:text-[var(--text-primary)]">
+          <a href="/#architecture" className="transition hover:text-[var(--text-primary)]">
             Stack
           </a>
-          <a href="#projects" className="transition hover:text-[var(--text-primary)]">
+          <a href="/#projects" className="transition hover:text-[var(--text-primary)]">
             Open Source
           </a>
-          <a href="#about" className="transition hover:text-[var(--text-primary)]">
+          <a href="/#about" className="transition hover:text-[var(--text-primary)]">
             About
           </a>
           <a href={PROFILE.resumeUrl} className="transition hover:text-[var(--accent-cyan)]">

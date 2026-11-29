@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar';
+import CommandConsoleModal from '../../components/CommandConsoleModal';
+import CourseViewer from '../../components/CourseViewer';
+import { COURSE_LIST, type RepoCourse } from '../../data/courses';
+import { PROFILE } from '../../data/profile';
+
+export function getStaticPaths() {
+  return COURSE_LIST.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+interface Props {
+  course: RepoCourse;
+}
+
+const { course } = Astro.props;
+---
+
+<Layout
+  title={`${course.title} — Course Guide | ${PROFILE.name}`}
+  description={course.subtitle}
+>
+  <Navbar client:load />
+  <CommandConsoleModal client:load />
+
+  <main class="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
+    <!-- Breadcrumb Back Link -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-2 font-mono text-sm text-[var(--text-secondary)] transition hover:text-[var(--accent-cyan)]"
+      >
+        ← Back to Open Source Projects
+      </a>
+      <a
+        href={course.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-glow)] bg-[var(--accent-cyan)]/10 px-4 py-2 font-mono text-xs font-semibold text-[var(--accent-cyan)] transition hover:bg-[var(--accent-cyan)]/20"
+      >
+        View GitHub Repo ({course.repoName}) ↗
+      </a>
+    </div>
+
+    <!-- Course Hero Header -->
+    <header class="mb-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <span class="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 font-semibold text-[var(--accent-cyan)]">
+          OPEN SOURCE COURSE
+        </span>
+        <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-[var(--text-secondary)]">
+          {course.language}
+        </span>
+        <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-[var(--accent-emerald)]">
+          {course.level}
+        </span>
+        <span class="font-mono text-xs text-[var(--text-muted)]">
+          {course.estimatedTime}
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        {course.title}
+      </h1>
+      <p class="mt-3 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)]">
+        {course.subtitle}
+      </p>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+        {course.overview}
+      </p>
+
+      <div class="mt-6 grid gap-6 border-t border-[var(--border-subtle)] pt-6 md:grid-cols-2">
+        <div>
+          <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            What You Will Learn
+          </div>
+          <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
+            {course.learningOutcomes.map((outcome) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-emerald)]" />
+                <span>{outcome}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            Before You Start
+          </div>
+          <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
+            {course.prerequisites.map((req) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-cyan)]" />
+                <span>{req}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Course Modules & Lessons Viewer -->
+    <CourseViewer client:load course={course} />
+  </main>
+
+  <footer class="border-t border-[var(--border-subtle)] py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 font-mono text-xs text-[var(--text-muted)] sm:px-6">
+      <span>&copy; {new Date().getFullYear()} {PROFILE.name}</span>
+      <span>Course mapped from public repository: {course.repoName}</span>
+    </div>
+  </footer>
+</Layout>

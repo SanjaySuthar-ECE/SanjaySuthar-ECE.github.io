@@ -1,0 +1,690 @@
+export interface CourseSection {
+  heading: string;
+  body: string;
+  bullets?: string[];
+}
+
+export interface CourseDiagram {
+  title: string;
+  steps: {
+    label: string;
+    detail: string;
+  }[];
+}
+
+export interface CourseCodeSnippet {
+  filename: string;
+  language: string;
+  caption?: string;
+  code: string;
+}
+
+export interface CourseLesson {
+  id: string;
+  number: string;
+  title: string;
+  duration: string;
+  sourceFile: string;
+  sourceFileUrl: string;
+  conceptSummary: string;
+  diagram?: CourseDiagram;
+  sections: CourseSection[];
+  codeSnippet?: CourseCodeSnippet;
+  keyTakeaways: string[];
+}
+
+export interface CourseModule {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  repoFolder: string;
+  lessons: CourseLesson[];
+}
+
+export interface RepoCourse {
+  slug: string;
+  repoName: string;
+  repoUrl: string;
+  branch: string;
+  language: string;
+  level: string;
+  estimatedTime: string;
+  title: string;
+  subtitle: string;
+  overview: string;
+  prerequisites: string[];
+  learningOutcomes: string[];
+  modules: CourseModule[];
+}
+
+export const REPO_COURSES: Record<string, RepoCourse> = {
+  'linux-kernel-lab': {
+    slug: 'linux-kernel-lab',
+    repoName: 'linux-kernel-lab',
+    repoUrl: 'https://github.com/SanjaySuthar-ECE/linux-kernel-lab',
+    branch: 'master',
+    language: 'C / Linux Kernel',
+    level: 'Foundational → Intermediate',
+    estimatedTime: '3 Modules • 6 Lessons',
+    title: 'Linux Kernel Engineering Lab',
+    subtitle:
+      'From ARM64 bootloader handoff and loadable kernel modules to the Linux Device Model and sysfs.',
+    overview:
+      'This course turns the linux-kernel-lab repository into a structured walkthrough. Instead of jumping straight into confusing driver boilerplate, it walks step by step from power-on in BootROM/U-Boot to writing your first kernel module and understanding how Linux matches hardware devices with drivers.',
+    prerequisites: [
+      'Basic comfort reading C code (pointers, structs, header files)',
+      'Familiarity with Linux terminal commands (lsmod, insmod, dmesg, make)',
+    ],
+    learningOutcomes: [
+      'Trace how U-Boot prepares ARM64 CPU registers and the Device Tree before starting Linux',
+      'Understand the boundary between User Space (EL0) and Kernel Space (EL1)',
+      'Build, load, inspect, and unload a minimal Loadable Kernel Module (.ko)',
+      'Explain how kobject, kset, ktype, and bus_type->match() power /sys and driver probing',
+    ],
+    modules: [
+      {
+        id: 'phase-0-boot',
+        number: 'Module 01',
+        title: 'Hardware Boot Sequence & ARM64 Handoff',
+        summary: 'How the CPU boots firmware, configures memory, and hands control safely to Linux.',
+        repoFolder: '00_Basics/00_Hardware_Boot_Sequence.md',
+        lessons: [
+          {
+            id: 'arm-boot-flow',
+            number: '01',
+            title: 'The ARM Boot Flow: Power-On to Linux',
+            duration: '8 min read',
+            sourceFile: '00_Basics/00_Hardware_Boot_Sequence.md',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/00_Hardware_Boot_Sequence.md',
+            conceptSummary:
+              'Before a single line of Linux driver code can run, hardware firmware and bootloaders have to turn on clocks, initialize RAM, load images from storage, and jump into the kernel.',
+            diagram: {
+              title: 'Step-by-Step ARM64 Boot Chain',
+              steps: [
+                {
+                  label: '1. Power-On -> BootROM (Silicon)',
+                  detail: 'Hardwired silicon code starts first, initializes minimal clocks, and reads SPL from flash/SD.',
+                },
+                {
+                  label: '2. SPL / TF-A (On-Chip SRAM)',
+                  detail: 'Runs in tiny internal SRAM and initializes main external DDR RAM so large software can fit.',
+                },
+                {
+                  label: '3. Full U-Boot (DDR RAM)',
+                  detail: 'Brings up MMC, Network, or PCIe and loads Kernel Image, Initramfs, and Device Tree (DTB) into DDR.',
+                },
+                {
+                  label: '4. booti -> Linux Kernel',
+                  detail: 'U-Boot patches boot arguments and jumps into the Linux kernel entry point.',
+                },
+              ],
+            },
+            sections: [
+              {
+                heading: 'Why there are multiple bootloader stages',
+                body: 'When a chip first powers on, main external DDR memory is not ready yet. The chip only has a small internal BootROM and tiny fast SRAM, so boot happens in stages—each stage bringing up more memory and storage before loading the next stage.',
+                bullets: [
+                  'BootROM runs straight out of read-only silicon memory.',
+                  'SPL (Secondary Program Loader) / TF-A trains DDR memory controllers.',
+                  'Full U-Boot runs inside DDR RAM and fetches the Linux kernel image and Device Tree.',
+                ],
+              },
+            ],
+            keyTakeaways: [
+              'Boot happens in progressive stages because external DDR RAM starts uninitialized.',
+              'U-Boot is responsible for loading the kernel image, initramfs, and Device Tree into memory before booting.',
+            ],
+          },
+          {
+            id: 'arm64-abi-dtb',
+            number: '02',
+            title: 'ARM64 Boot ABI, Device Tree (DTB) & booti',
+            duration: '10 min read',
+            sourceFile: '00_Basics/00_Hardware_Boot_Sequence.md',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/00_Hardware_Boot_Sequence.md',
+            conceptSummary:
+              'Unlike x86 PCs where buses like PCIe can be scanned automatically, ARM chips rely on the Device Tree (DTB) passed in register x0 so Linux knows what hardware exists.',
+            sections: [
+              {
+                heading: 'The strict register contract (ARM64 ABI)',
+                body: 'U-Boot cannot jump into Linux randomly. Before branching to the kernel entry point via booti <kernel_addr> <initramfs_addr> <dtb_addr>, it must satisfy an exact CPU state:',
+                bullets: [
+                  'Register x0 holds the physical RAM address of the Device Tree Blob (DTB).',
+                  'Registers x1, x2, and x3 must be set to 0.',
+                  'CPU enters in EL2 (hypervisor capable) or EL1 (kernel), with MMU and Data Cache turned OFF.',
+                ],
+              },
+              {
+                heading: 'How U-Boot passes kernel boot arguments',
+                body: 'When you configure bootargs (for example console=ttyS0,115200 root=/dev/mmcblk1p2 rw), U-Boot edits the DTB in RAM right before booting, inserting that string into the /chosen node so the kernel reads its command line automatically.',
+              },
+            ],
+            codeSnippet: {
+              filename: 'U-Boot Console Handoff Commands',
+              language: 'bash',
+              caption: 'Setting kernel boot arguments and launching an ARM64 kernel image with initramfs and DTB',
+              code: `setenv bootargs "console=ttyS0,115200 root=/dev/mmcblk1p2 rw"\nbooti <kernel_addr> <initramfs_addr> <dtb_addr>`,
+            },
+            keyTakeaways: [
+              'ARM MMIO peripherals (UART, I2C, SPI, GPIO) are non-discoverable, so Linux reads them from the DTB.',
+              'U-Boot injects bootargs into the DTB /chosen node and points x0 at the DTB physical address.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'phase-1-modules',
+        number: 'Module 02',
+        title: 'Kernel Foundations & Loadable Modules',
+        summary: 'Understand privilege levels, syscalls, and how to compile & load your first .ko driver.',
+        repoFolder: '00_Basics/',
+        lessons: [
+          {
+            id: 'user-vs-kernel',
+            number: '03',
+            title: 'User Space (EL0) vs. Kernel Space (EL1)',
+            duration: '8 min read',
+            sourceFile: '00_Basics/01_Intro_and_Modules.md',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/01_Intro_and_Modules.md',
+            conceptSummary:
+              'CPU hardware enforces strict privilege separation so buggy user apps crash cleanly without taking down the entire machine.',
+            diagram: {
+              title: 'How a User App Crosses into the Kernel',
+              steps: [
+                {
+                  label: '1. User Application (EL0)',
+                  detail: 'App calls standard C library function such as printf("Hello").',
+                },
+                {
+                  label: '2. C Library (glibc)',
+                  detail: 'Prepares arguments and executes hardware exception instruction (SVC on ARM / syscall on x86).',
+                },
+                {
+                  label: '3. CPU Exception Vector',
+                  detail: 'Hardware switches CPU privilege mode safely from EL0 (User) to EL1 (Kernel).',
+                },
+                {
+                  label: '4. Kernel Space (EL1)',
+                  detail: 'Executes sys_write(), performs hardware work, and safely returns to EL0.',
+                },
+              ],
+            },
+            sections: [
+              {
+                heading: 'Monolithic Linux vs. Microkernels like QNX',
+                body: 'Linux runs the scheduler, memory manager, filesystem, and device drivers inside one shared EL1 kernel address space for maximum speed. By contrast, microkernels such as QNX isolate drivers in user space and communicate via IPC for safety.',
+              },
+              {
+                heading: 'Three hard rules of kernel C programming',
+                body: 'Writing kernel code differs completely from writing a standard user application:',
+                bullets: [
+                  'No main(): modules register init and exit callbacks triggered on load/unload.',
+                  'No glibc: printf() and malloc() do not exist—use kernel APIs such as printk() and kmalloc().',
+                  'No floating point: the kernel avoids saving FPU registers on context switches for speed.',
+                ],
+              },
+            ],
+            keyTakeaways: [
+              'Apps never jump directly into kernel functions; they cross via SVC/syscall exceptions.',
+              'A crash in EL0 kills one process; a crash in EL1 causes a Kernel Panic.',
+            ],
+          },
+          {
+            id: 'hello-ko-module',
+            number: '04',
+            title: 'Writing, Building & Loading hello.ko',
+            duration: '10 min read',
+            sourceFile: '00_Basics/src/hello.c',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/src/hello.c',
+            conceptSummary:
+              'Loadable Kernel Modules (.ko) let you insert drivers and experiments into a running Linux kernel dynamically without rebooting.',
+            sections: [
+              {
+                heading: 'How Kbuild compiles out-of-tree modules',
+                body: 'Instead of invoking gcc manually with hundreds of flags, the local Makefile hands control to the kernel build system (Kbuild) under /lib/modules/$(uname -r)/build and points M=$(PWD) back to your source folder.',
+                bullets: [
+                  'insmod hello.ko invokes sys_init_module to link your code into kernel memory and run hello_init().',
+                  'dmesg reads the kernel ring buffer where printk(KERN_INFO ...) writes logs.',
+                  'rmmod hello runs hello_exit() cleanly before freeing module memory.',
+                ],
+              },
+            ],
+            codeSnippet: {
+              filename: '00_Basics/src/hello.c & Makefile',
+              language: 'c',
+              caption: 'Actual kernel module and Kbuild Makefile from linux-kernel-lab',
+              code: `#include <linux/init.h>\n#include <linux/module.h>\n#include <linux/kernel.h>\n\nMODULE_LICENSE("GPL");\nMODULE_AUTHOR("Sanjay Suthar");\nMODULE_DESCRIPTION("A simple Hello World Kernel Module");\n\nstatic int __init hello_init(void)\n{\n    printk(KERN_INFO "Sanjay's Lab: Hello, Kernel World! Modules are working.\\n");\n    return 0;\n}\n\nstatic void __exit hello_exit(void)\n{\n    printk(KERN_INFO "Sanjay's Lab: Goodbye, Kernel World! Module removed.\\n");\n}\n\nmodule_init(hello_init);\nmodule_exit(hello_exit);\n\n/* --- Makefile ---\n * obj-m += hello.o\n * KDIR = /lib/modules/$(shell uname -r)/build\n * all:\n *\tmake -C $(KDIR) M=$(PWD) modules\n */`,
+            },
+            keyTakeaways: [
+              'MODULE_LICENSE("GPL") is required to avoid tainting the kernel and to access GPL-exported symbols.',
+              'Kbuild handles architecture flags and kernel header wiring via make -C $(KDIR) M=$(PWD) modules.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'phase-2-ldm',
+        number: 'Module 03',
+        title: 'The Linux Device Model (LDM) & Sysfs',
+        summary: 'How Linux tracks hardware hierarchies, exposes /sys attributes, and matches devices to drivers.',
+        repoFolder: '01_Linux_Device_Model/README.md',
+        lessons: [
+          {
+            id: 'kobject-kset-ktype',
+            number: '05',
+            title: 'The Core Trio: kobject, kset & ktype',
+            duration: '9 min read',
+            sourceFile: '01_Linux_Device_Model/README.md',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/01_Linux_Device_Model/README.md',
+            conceptSummary:
+              'Even though Linux is written in C, the Linux Device Model uses an object-oriented design built around kobject, kset, and ktype to track every device and export it cleanly to /sys.',
+            sections: [
+              {
+                heading: 'Mapping hardware trees for power and hotplug',
+                body: 'Before Linux 2.6, the kernel lacked a unified hardware dependency tree—so suspending a PCIe controller while an NVMe drive underneath was still busy could fail. LDM solved this with three core primitives:',
+                bullets: [
+                  'kobject: The base object providing kref reference counting and parent/child links. Every kobject corresponds to a directory in /sys.',
+                  'kset: A container grouping related kobjects (like /sys/bus/pci or /sys/class/block).',
+                  'ktype: Defines default sysfs attributes and the release() callback when reference count drops to 0.',
+                ],
+              },
+            ],
+            keyTakeaways: [
+              'Every directory inside /sys corresponds directly to an in-kernel kobject.',
+              'Sysfs files expose kernel state cleanly to user space via show() and store() callbacks.',
+            ],
+          },
+          {
+            id: 'bus-device-driver',
+            number: '06',
+            title: 'The Bus–Device–Driver Matchmaking Triangle',
+            duration: '10 min read',
+            sourceFile: '01_Linux_Device_Model/README.md',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/01_Linux_Device_Model/README.md',
+            conceptSummary:
+              'Devices and drivers do not connect directly—both register with a Bus subsystem, which matches them automatically and calls driver->probe().',
+            diagram: {
+              title: 'How Linux Binds a Device to a Driver',
+              steps: [
+                {
+                  label: '1. device_register()',
+                  detail: 'Hardware or DTB parser registers a device on a Bus (e.g., Vendor=0x8086, or DT compatible string).',
+                },
+                {
+                  label: '2. driver_register()',
+                  detail: 'Kernel driver registers the table of Device IDs or compatible strings it knows how to drive.',
+                },
+                {
+                  label: '3. bus_type->match()',
+                  detail: 'Whenever a new device or driver arrives, the Bus compares IDs to see if they pair.',
+                },
+                {
+                  label: '4. driver->probe(device)',
+                  detail: 'Once matched, the Bus invokes probe() so the driver maps MMIO/BARs, allocates DMA, and sets up IRQs.',
+                },
+              ],
+            },
+            sections: [
+              {
+                heading: 'Self-enumerating buses vs. ARM64 platform_bus',
+                body: 'On x86 PCIe systems, hardware responds to configuration reads so the PCI core creates devices dynamically. On ARM64 SoCs, Linux parses the Device Tree Blob (DTB) at boot, converts hardware nodes into platform_device objects on platform_bus, and matches drivers by compatible strings.',
+              },
+            ],
+            keyTakeaways: [
+              'Buses act as the matchmaker between hardware descriptions (devices) and driver code.',
+              'Reading /sys/bus/... lets you inspect bound devices, drivers, and sysfs attributes at runtime.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  'programmable-library': {
+    slug: 'programmable-library',
+    repoName: 'ProgrammableLibrary',
+    repoUrl: 'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary',
+    branch: 'master',
+    language: 'C / Systems Libraries',
+    level: 'Foundational',
+    estimatedTime: '3 Modules • 5 Lessons',
+    title: 'Programmable C Data Structures Library',
+    subtitle:
+      'Building generic, zero-dependency linked data structures in C—from pointer lists to Linux-style intrusive offsetof() containers.',
+    overview:
+      'Written as a reusable pure-C static library (libprogadt.a), ProgrammableLibrary explores how low-level systems code writes generic data structures without C++ templates—comparing classic void* wrapper lists against Linux-kernel-style intrusive lists.',
+    prerequisites: [
+      'Familiarity with C structs, pointers, and dynamic allocation (malloc/free)',
+      'Basic knowledge of compiling multi-file C programs with Make',
+    ],
+    learningOutcomes: [
+      'Package reusable C modules and headers into a cross-compiler-ready static archive (.a)',
+      'Design clean opaque list APIs using void * payload pointers (slist.h)',
+      'Understand Linux-style intrusive doubly linked lists (dlist.h) and how offsetof() recovers parent structs',
+      'Write clean test harnesses verifying edge-case insertions, deletions, and teardown',
+    ],
+    modules: [
+      {
+        id: 'build-and-slist',
+        number: 'Module 01',
+        title: 'Library Packaging & Singly Linked List',
+        summary: 'Structuring headers, source files, static archives, and a generic void* singly linked list.',
+        repoFolder: 'include/slist.h',
+        lessons: [
+          {
+            id: 'static-archive-makefile',
+            number: '01',
+            title: 'Packaging C Code into libprogadt.a',
+            duration: '6 min read',
+            sourceFile: 'Makefile',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/Makefile',
+            conceptSummary:
+              'Clean C libraries separate public headers (include/), private implementation (src/), test apps (App/), and cross-compiler build outputs (out/lib/).',
+            sections: [
+              {
+                heading: 'Cross-compile-ready Make design',
+                body: 'By prefixing toolchain variables with $(CROSS_COMPILE) (for example CC = $(CROSS_COMPILE)gcc and AR = $(CROSS_COMPILE)ar), the exact same library compiles natively on x86 or for ARM embedded boards without editing the Makefile.',
+                bullets: [
+                  'ar rs libprogadt.a bundles slist.o and dlist.o into a static library archive.',
+                  'Headers and compiled libraries are staged into out/include/ and out/lib/ for clean distribution.',
+                ],
+              },
+            ],
+            codeSnippet: {
+              filename: 'Makefile',
+              language: 'makefile',
+              caption: 'Cross-compiler-friendly static library target in ProgrammableLibrary',
+              code: `CC = $(CROSS_COMPILE)gcc\nAR = $(CROSS_COMPILE)ar\nCFLAGS = -g -c -Wall -Iinclude/\n\nlibprogadt.a : dir slist.o dlist.o\n\t$(AR) rs libprogadt.a slist.o dlist.o\n\tcp -r libprogadt.a out/lib/\n\tcp -r include/*.h out/include/`,
+            },
+            keyTakeaways: [
+              'Separating include/ from src/ hides implementation details from caller code.',
+              'Supporting $(CROSS_COMPILE) keeps embedded C libraries portable across ARM and x86 targets.',
+            ],
+          },
+          {
+            id: 'slist-api',
+            number: '02',
+            title: 'Generic Singly Linked List with void* Payloads',
+            duration: '7 min read',
+            sourceFile: 'include/slist.h',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/include/slist.h',
+            conceptSummary:
+              'The classic way to store arbitrary data types in C is storing a void *data pointer inside each list node.',
+            sections: [
+              {
+                heading: 'Tradeoffs of non-intrusive void* lists',
+                body: 'In slist.h, each node (sll_node_t) holds a *next pointer and a void *data pointer. Callers can insert ints, strings, or structs—at the cost of allocating one wrapper sll_node_t per element.',
+              },
+            ],
+            codeSnippet: {
+              filename: 'include/slist.h',
+              language: 'c',
+              caption: 'Wrapper-node singly linked list structures and core API',
+              code: `typedef struct _sll_node {\n    struct _sll_node *next;\n    void *data;\n} sll_node_t;\n\ntypedef struct _slist_t {\n    sll_node_t *head;\n} slist_t;\n\nslist_t *create_new_slist(void);\nint insert_node_in_front(slist_t *slist, void *data);\nint insert_node_in_end(slist_t *slist, void *data);\nint delete_node_in_front(slist_t *slist);\nint delete_node_in_end(slist_t *slist);`,
+            },
+            keyTakeaways: [
+              'void * makes slist_t reusable across any C data type.',
+              'Return codes (0 success, -1 failure) make error checking consistent across callers.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'intrusive-dlist',
+        number: 'Module 02',
+        title: 'Intrusive Doubly Linked Lists (Kernel Pattern)',
+        summary: 'Eliminating wrapper allocations by embedding link nodes directly inside application structs.',
+        repoFolder: 'include/dlist.h',
+        lessons: [
+          {
+            id: 'intrusive-vs-wrapper',
+            number: '03',
+            title: 'Why Intrusive Lists Beat Wrapper Allocations',
+            duration: '8 min read',
+            sourceFile: 'src/dlist.c',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/src/dlist.c',
+            conceptSummary:
+              'In OS kernels and embedded firmware where malloc() may fail or add overhead, structs embed a dll_node_t field directly inside themselves instead of pointing outward via void*.',
+            diagram: {
+              title: 'Wrapper List vs. Intrusive List Memory Layout',
+              steps: [
+                {
+                  label: 'Wrapper List (slist_t)',
+                  detail: 'Node allocates separately in heap -> holds *next and void *data pointing to object.',
+                },
+                {
+                  label: 'Intrusive List (dlist_t)',
+                  detail: 'Struct itself contains dll_node_t { *left, *right }—zero extra heap allocation per insertion.',
+                },
+                {
+                  label: 'O(1) Node Removal',
+                  detail: 'Given a pointer to the struct/node, _remove_dll_node unlinks left/right neighbors directly.',
+                },
+              ],
+            },
+            sections: [
+              {
+                heading: 'Glue pointer arithmetic inside dlist.c',
+                body: 'Inside src/dlist.c, helper functions _dlist_add_next() and _remove_dll_node() only manipulate left and right pointers—never touching caller payload bytes.',
+              },
+            ],
+            keyTakeaways: [
+              'Intrusive lists require zero heap allocation when adding existing structs to a list.',
+              'One object can even belong to multiple lists at once by embedding multiple dll_node_t fields.',
+            ],
+          },
+          {
+            id: 'offsetof-iteration',
+            number: '04',
+            title: 'Recovering Parent Structs via offsetof()',
+            duration: '9 min read',
+            sourceFile: 'include/dlist.h',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/include/dlist.h',
+            conceptSummary:
+              'If the list only links dll_node_t fields, subtracting that field’s byte offset recovers a typed pointer to the full parent struct—just like container_of() in the Linux kernel.',
+            sections: [
+              {
+                heading: 'How DLIST_ITERATE_BEGIN works under the hood',
+                body: 'First, init_dlist(&list, offsetof(my_struct_t, glue_node)) records how many bytes into the struct the dll_node_t sits. During iteration, subtracting list->offset from (char *)_dllnode yields the exact base address of the enclosing struct.',
+              },
+            ],
+            codeSnippet: {
+              filename: 'include/dlist.h',
+              language: 'c',
+              caption: 'Intrusive node, byte-offset macro, and safe iteration macro',
+              code: `typedef struct _dll_node {\n    struct _dll_node *left;\n    struct _dll_node *right;\n} dll_node_t;\n\ntypedef struct _dlist {\n    dll_node_t *head;\n    unsigned int offset;\n} dlist_t;\n\n#define offsetof(struct_name, field_name) \\\n    ((unsigned int)&((struct_name *)0)->field_name)\n\n#define DLIST_ITERATE_BEGIN(lstptr, struct_type, ptr) \\\n{                                                     \\\n    dll_node_t *_dllnode = NULL, *_next = NULL;       \\\n    for(_dllnode = lstptr->head; _dllnode; _dllnode = _next) { \\\n        _next = _dllnode->right;                      \\\n        ptr = (struct_type *)((char*)_dllnode - lstptr->offset);`,
+            },
+            keyTakeaways: [
+              'Saving _next before loop body execution makes deletion during iteration safe.',
+              'This exact byte-offset technique powers struct list_head throughout the Linux kernel.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'test-verification',
+        number: 'Module 03',
+        title: 'Test Harness & Memory Lifecycle',
+        summary: 'Exercising insertion, boundary deletion, printing, and cleanup in testApp.c.',
+        repoFolder: 'App/testApp.c',
+        lessons: [
+          {
+            id: 'test-app-lifecycle',
+            number: '05',
+            title: 'Testing List Operations End-to-End in C',
+            duration: '6 min read',
+            sourceFile: 'App/testApp.c',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/App/testApp.c',
+            conceptSummary:
+              'Every C data structure needs a deterministic test driver checking normal paths, front/end boundary deletions, and full memory teardown.',
+            sections: [
+              {
+                heading: 'Walkthrough of App/testApp.c',
+                body: 'testApp.c inserts an array of integers to the front, appends an element to the end, deletes both front and back nodes while printing intermediate states, and calls free_list() at exit.',
+              },
+            ],
+            codeSnippet: {
+              filename: 'App/testApp.c',
+              language: 'c',
+              caption: 'Integration checks exercised by testApp.c',
+              code: `slist_t *list1 = create_new_slist();\nint arr[] = { 2, 5, 7, 9, 10, 11 };\nfor (int i = 0; i < (sizeof(arr)/sizeof(arr[0])); i++) {\n    if (insert_node_in_front(list1, &arr[i]) < 0) return -1;\n}\nprint_list(list1);\ninsert_node_in_end(list1, &extra);\ndelete_node_in_front(list1);\ndelete_node_in_end(list1);\nfree_list(list1);`,
+            },
+            keyTakeaways: [
+              'Always check negative return values on embedded/systems list operations.',
+              'Testing front, end, and empty-list cleanup avoids pointer corruption bugs later.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  'sanjaysuthar-ece-github-io': {
+    slug: 'sanjaysuthar-ece-github-io',
+    repoName: 'SanjaySuthar-ECE.github.io',
+    repoUrl: 'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io',
+    branch: 'main',
+    language: 'TypeScript / Astro',
+    level: 'Intermediate',
+    estimatedTime: '2 Modules • 4 Lessons',
+    title: 'Zero-Backend Systems Portfolio Architecture',
+    subtitle:
+      'How this portfolio combines static Astro HTML, selective React islands, interactive system explorers, and free GitHub Pages CI/CD.',
+    overview:
+      'This repository itself serves as an architecture blueprint for engineers who want a clean, fast, zero-cost site: keeping industry architecture stories strictly separate from public GitHub code while shipping interactive explorers without a heavy SPA backend.',
+    prerequisites: [
+      'Basic HTML, CSS, and TypeScript/React familiarity',
+      'Interest in static site generators and GitHub Pages automation',
+    ],
+    learningOutcomes: [
+      'Structure static Astro layouts with CSS variable tokens supporting instant Dark/Light switching',
+      'Hydrate interactive React components selectively using Astro Islands (client:load)',
+      'Separate proprietary company work from public GitHub course repositories cleanly',
+      'Automate builds and privacy-safe printable resumes via GitHub Actions',
+    ],
+    modules: [
+      {
+        id: 'foundation-design',
+        number: 'Module 01',
+        title: 'Design System & Content Separation',
+        summary: 'Tokens, readable typography, and clear separation between work history and open-source code.',
+        repoFolder: 'src/',
+        lessons: [
+          {
+            id: 'tokens-and-typography',
+            number: '01',
+            title: 'CSS Design Tokens & Precision Typography',
+            duration: '6 min read',
+            sourceFile: 'src/styles/global.css',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/styles/global.css',
+            conceptSummary:
+              'Centralizing colors into :root and html.light CSS custom properties lets every page, modal, diagram, and course view switch themes immediately without flickering.',
+            sections: [
+              {
+                heading: 'Intentional font pairing',
+                body: 'Instead of mixing noisy fonts, the system pairs Space Grotesk for clear technical headings, Inter for long-form reading, and JetBrains Mono for register labels, hardware tags, and code snippets.',
+              },
+            ],
+            codeSnippet: {
+              filename: 'src/styles/global.css',
+              language: 'css',
+              caption: 'Dark Obsidian and Light Mode CSS variable tokens',
+              code: `:root {\n  --bg-primary: #05070b;\n  --bg-secondary: #0a0e16;\n  --text-primary: #f4f6fb;\n  --accent-cyan: #38bdf8;\n  --accent-emerald: #34d399;\n}\n\nhtml.light {\n  --bg-primary: #fafafa;\n  --bg-secondary: #ffffff;\n  --text-primary: #0b1120;\n  --accent-cyan: #0284c7;\n}`,
+            },
+            keyTakeaways: [
+              'An inline script in Layout.astro checks localStorage before paint so light mode never flashes dark.',
+              'Consistent spacing and readable font scales keep technical writing comfortable.',
+            ],
+          },
+          {
+            id: 'domain-separation',
+            number: '02',
+            title: 'Separating Industry Architecture from Open Source',
+            duration: '6 min read',
+            sourceFile: 'src/data/projects.ts',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/data/projects.ts',
+            conceptSummary:
+              'Systems engineers rarely open-source proprietary silicon code, so the portfolio separates industry problem-solution case studies from hands-on public GitHub repos.',
+            sections: [
+              {
+                heading: 'NDA-safe storytelling + transparent learning',
+                body: 'Industry work (Qualcomm Cloud AI & NXP i.MX) lives in WORK_CASE_STUDIES structured as Problem -> What I Built -> Result with high-level schematics, while public GitHub code lives in GITHUB_PROJECTS and maps into interactive course pages under /projects/<slug>.',
+              },
+            ],
+            keyTakeaways: [
+              'Clear separation avoids confusing proprietary work with public code.',
+              'Course pages transform small learning repositories into guided educational walkthroughs.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'islands-and-deploy',
+        number: 'Module 02',
+        title: 'Interactive Islands & Automated Deployment',
+        summary: 'Adding rich client interactivity and static course routes on zero-cost GitHub Pages.',
+        repoFolder: 'src/pages/',
+        lessons: [
+          {
+            id: 'astro-islands-courses',
+            number: '03',
+            title: 'Static Course Routing & React Islands',
+            duration: '7 min read',
+            sourceFile: 'src/pages/projects/[slug].astro',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/pages/projects/%5Bslug%5D.astro',
+            conceptSummary:
+              'Astro getStaticPaths() pre-renders every open-source course route into plain HTML at build time, while React hydrates only the interactive lesson viewer and Systems Console.',
+            sections: [
+              {
+                heading: 'Why Islands fit GitHub Pages',
+                body: 'GitHub Pages only serves static files. Pre-rendering /projects/linux-kernel-lab and /projects/programmable-library into static HTML means every direct URL loads instantly with full SEO metadata and zero server cost.',
+              },
+            ],
+            keyTakeaways: [
+              'Each course route compiles cleanly to static HTML under dist/projects/<slug>/index.html.',
+              'Lesson completion progress persists locally in the visitor’s browser via localStorage.',
+            ],
+          },
+          {
+            id: 'github-actions-resume',
+            number: '04',
+            title: 'CI/CD Pipeline & Privacy-Safe Printable Resume',
+            duration: '5 min read',
+            sourceFile: 'src/pages/resume.astro',
+            sourceFileUrl:
+              'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/pages/resume.astro',
+            conceptSummary:
+              'Pushing to main automatically builds and deploys the site, while a dedicated /resume route outputs a print-ready PDF via browser print CSS without exposing raw phone numbers.',
+            sections: [
+              {
+                heading: 'Zero manual deploy steps',
+                body: 'Every push to main triggers the GitHub Actions workflow using Node 24 to compile Astro and upload the static dist/ bundle to GitHub Pages.',
+              },
+            ],
+            keyTakeaways: [
+              'No database, no API keys, and no server runtime to maintain.',
+              'Dedicated @media print styling formats /resume into a clean printable document.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+};
+
+export const COURSE_LIST: RepoCourse[] = Object.values(REPO_COURSES);

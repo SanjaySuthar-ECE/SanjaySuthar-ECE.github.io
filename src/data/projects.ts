@@ -22,6 +22,9 @@ export interface WorkCaseStudy {
 
 export interface GitHubProject {
   id: number;
+  slug?: string;
+  courseUrl?: string;
+  courseLabel?: string;
   name: string;
   description: string;
   html_url: string;
@@ -130,6 +133,9 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
 export const GITHUB_PROJECTS: GitHubProject[] = [
   {
     id: 1,
+    slug: 'linux-kernel-lab',
+    courseUrl: '/projects/linux-kernel-lab',
+    courseLabel: '3 Modules • 6 Lessons',
     name: 'linux-kernel-lab',
     description:
       'Hands-on Linux kernel engineering workspace covering kernel fundamentals, kobjects/sysfs, and the Linux Device Model.',
@@ -139,12 +145,15 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     pushed_at: '2026-09-07T19:26:23Z',
     highlights: [
       '00_Basics & 01_Linux_Device_Model kernel module experiments',
-      'Reproducible build setup & session state tracking',
+      'Mapped as a 6-lesson interactive kernel boot & driver course',
     ],
     tags: ['C', 'Linux Kernel', 'Device Model'],
   },
   {
     id: 2,
+    slug: 'programmable-library',
+    courseUrl: '/projects/programmable-library',
+    courseLabel: '3 Modules • 5 Lessons',
     name: 'ProgrammableLibrary',
     description:
       'Systems C project exploring a programmable, runtime-extensible library architecture with clean modular boundaries.',
@@ -153,13 +162,16 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     stargazers_count: 0,
     pushed_at: '2020-10-10T14:27:34Z',
     highlights: [
-      'Pure C architecture designed for programmable behavioral hooks',
-      'Zero-overhead modular design suited for embedded targets',
+      'Pure C singly linked & Linux-style intrusive doubly linked lists',
+      'Includes step-by-step walkthrough of offsetof() container iteration',
     ],
     tags: ['C', 'Systems Design', 'Embedded'],
   },
   {
     id: 3,
+    slug: 'sanjaysuthar-ece-github-io',
+    courseUrl: '/projects/sanjaysuthar-ece-github-io',
+    courseLabel: '2 Modules • 4 Lessons',
     name: 'SanjaySuthar-ECE.github.io',
     description:
       'This interactive systems portfolio built with Astro, React Islands, and Tailwind CSS—deployed automatically via GitHub Actions.',
@@ -168,7 +180,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     stargazers_count: 0,
     pushed_at: '2026-11-29T18:20:00Z',
     highlights: [
-      'Interactive Systems Console (⌘K), Architecture Explorer & Printable Resume',
+      'Interactive Systems Console (⌘K), Architecture Explorer & Course Pages',
       'Zero-backend static deployment on GitHub Pages',
     ],
     tags: ['Astro', 'React', 'TypeScript', 'Tailwind'],
