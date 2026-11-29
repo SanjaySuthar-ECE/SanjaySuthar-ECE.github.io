@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" rx="16" fill="#070B12"/>
+  <path d="M0 60H800M0 120H800M0 180H800M0 240H800M0 300H800" stroke="#38BDF8" stroke-opacity="0.05"/>
+  <path d="M100 0V360M200 0V360M300 0V360M400 0V360M500 0V360M600 0V360M700 0V360" stroke="#38BDF8" stroke-opacity="0.05"/>
+  <text x="32" y="34" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">PROGRAMMABLELIBRARY // LESSON 04</text>
+  <text x="32" y="54" fill="#94A3B8" font-family="sans-serif" font-size="13">How offsetof() &amp; DLIST_ITERATE_BEGIN Recover the Enclosing Struct Pointer</text>
+  
+    <rect x="44" y="92" width="712" height="106" rx="12" fill="#0D1420" stroke="#38BDF8" stroke-width="1.5"/>
+    <rect x="64" y="114" width="210" height="62" rx="8" fill="#101622" stroke="#64748B"/>
+    <text x="78" y="140" fill="#94A3B8" font-family="monospace" font-size="11">struct base (addr: P)</text>
+    <text x="78" y="160" fill="#F8FAFC" font-family="sans-serif" font-size="12">char name[32]; int id;</text>
+
+    <rect x="294" y="114" width="260" height="62" rx="8" fill="#0F2922" stroke="#34D399" stroke-width="1.5"/>
+    <text x="310" y="140" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">+offset: dll_node_t *_dllnode</text>
+    <text x="310" y="160" fill="#F8FAFC" font-family="monospace" font-size="11">struct _dll_node *left, *right</text>
+
+    <rect x="574" y="114" width="162" height="62" rx="8" fill="#101622" stroke="#64748B"/>
+    <text x="588" y="140" fill="#94A3B8" font-family="monospace" font-size="11">trailing fields...</text>
+    <text x="588" y="160" fill="#64748B" font-family="monospace" font-size="11">int flags;</text>
+
+    <rect x="44" y="226" width="712" height="98" rx="12" fill="#0D1420" stroke="#FBBF24" stroke-opacity="0.6"/>
+    <text x="64" y="254" fill="#FBBF24" font-family="monospace" font-size="11" font-weight="700">CONTAINER RECOVERY FORMULA (SAME PATTERN AS LINUX container_of)</text>
+    <text x="64" y="280" fill="#F8FAFC" font-family="monospace" font-size="13">ptr = (struct_type *)((char *)_dllnode - lstptr-&gt;offset);</text>
+    <text x="64" y="304" fill="#94A3B8" font-family="sans-serif" font-size="12">Saving _next = _dllnode-&gt;right before executing the loop body allows safe removal during traversal.</text>
+    
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" rx="16" fill="#070B12"/>
+  <path d="M0 60H800M0 120H800M0 180H800M0 240H800M0 300H800" stroke="#38BDF8" stroke-opacity="0.05"/>
+  <path d="M100 0V360M200 0V360M300 0V360M400 0V360M500 0V360M600 0V360M700 0V360" stroke="#38BDF8" stroke-opacity="0.05"/>
+  <text x="32" y="34" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">LINUX-KERNEL-LAB // LESSON 02</text>
+  <text x="32" y="54" fill="#94A3B8" font-family="sans-serif" font-size="13">ARM64 Kernel Handoff Contract: Registers, Memory State &amp; Device Tree (/chosen)</text>
+  
+    
+  <rect x="32" y="84" width="340" height="128" rx="12" fill="#0D1420" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="46" y="108" fill="#38BDF8" font-family="monospace" font-size="10" font-weight="700">ARM64 CPU STATE</text>
+  <text x="46" y="132" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="700">Strict Register &amp; MMU Contract</text>
+  <text x="46" y="154" fill="#94A3B8" font-family="monospace" font-size="11">x0 = Physical RAM address of DTB</text>
+  <text x="46" y="172" fill="#64748B" font-family="monospace" font-size="10">x1 = 0, x2 = 0, x3 = 0  |  EL2/EL1  |  MMU &amp; D-Cache OFF</text>
+
+    
+  <rect x="428" y="84" width="340" height="128" rx="12" fill="#0D1420" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="442" y="108" fill="#34D399" font-family="monospace" font-size="10" font-weight="700">DEVICE TREE BLOB (.DTB)</text>
+  <text x="442" y="132" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="700">Memory-Mapped Hardware Map</text>
+  <text x="442" y="154" fill="#94A3B8" font-family="monospace" font-size="11">Describes UART, I2C, SPI, GPIO, clocks</text>
+  <text x="442" y="172" fill="#64748B" font-family="monospace" font-size="10">U-Boot injects bootargs -&gt; /chosen/bootargs</text>
+
+    <line x1="372" y1="148" x2="424" y2="148" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+    <rect x="32" y="238" width="736" height="88" rx="12" fill="#0D1420" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="1.2"/>
+    <text x="50" y="266" fill="#FBBF24" font-family="monospace" font-size="11" font-weight="700">U-BOOT HANDOFF SEQUENCE</text>
+    <text x="50" y="290" fill="#F8FAFC" font-family="monospace" font-size="12">booti &lt;kernel_addr&gt; &lt;initramfs_addr&gt; &lt;dtb_addr&gt;</text>
+    <text x="50" y="310" fill="#94A3B8" font-family="monospace" font-size="11">1. Patch /chosen bootargs  2. Disable MMU + caches  3. Set x0=&lt;dtb_addr&gt;  4. Branch to Kernel</text>
+    
+</svg>
