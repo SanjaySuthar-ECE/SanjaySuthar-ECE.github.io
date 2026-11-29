@@ -56,6 +56,7 @@ export default function GitHubProjects() {
               slug: curated?.slug,
               courseUrl: curated?.courseUrl,
               courseLabel: curated?.courseLabel,
+              image: curated?.image,
               name: r.name,
               description:
                 curated?.description ||
@@ -188,6 +189,16 @@ export default function GitHubProjects() {
                 rel={repo.courseUrl ? undefined : 'noopener noreferrer'}
                 className="block"
               >
+                {repo.image && (
+                  <div className="mb-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#070B12]">
+                    <img
+                      src={repo.image}
+                      alt={`${repo.name} course preview diagram`}
+                      loading="lazy"
+                      className="h-36 w-full object-cover opacity-90 transition duration-300 group-hover:scale-[1.02] group-hover:opacity-100"
+                    />
+                  </div>
+                )}
                 <h3 className="font-mono text-lg font-bold text-[var(--text-primary)] transition group-hover:text-[var(--accent-cyan)]">
                   {repo.name}
                 </h3>

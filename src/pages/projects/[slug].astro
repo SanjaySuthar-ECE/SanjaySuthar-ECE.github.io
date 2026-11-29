@@ -73,6 +73,14 @@ const { course } = Astro.props;
         {course.overview}
       </p>
 
+      <div class="mt-6 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#070B12]">
+        <img
+          src={course.coverImage}
+          alt={course.coverAlt}
+          class="max-h-72 w-full object-contain"
+        />
+      </div>
+
       <div class="mt-6 grid gap-6 border-t border-[var(--border-subtle)] pt-6 md:grid-cols-2">
         <div>
           <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">

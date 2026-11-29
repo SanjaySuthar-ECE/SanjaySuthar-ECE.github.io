@@ -19,6 +19,12 @@ export interface CourseCodeSnippet {
   code: string;
 }
 
+export interface CourseImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface CourseLesson {
   id: string;
   number: string;
@@ -27,6 +33,7 @@ export interface CourseLesson {
   sourceFile: string;
   sourceFileUrl: string;
   conceptSummary: string;
+  image: CourseImage;
   diagram?: CourseDiagram;
   sections: CourseSection[];
   codeSnippet?: CourseCodeSnippet;
@@ -50,6 +57,8 @@ export interface RepoCourse {
   language: string;
   level: string;
   estimatedTime: string;
+  coverImage: string;
+  coverAlt: string;
   title: string;
   subtitle: string;
   overview: string;
@@ -67,6 +76,8 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
     language: 'C / Linux Kernel',
     level: 'Foundational → Intermediate',
     estimatedTime: '3 Modules • 6 Lessons',
+    coverImage: '/images/courses/lkl-arm-boot.svg',
+    coverAlt: 'ARM64 Boot Sequence & Linux Kernel Handoff Diagram',
     title: 'Linux Kernel Engineering Lab',
     subtitle:
       'From ARM64 bootloader handoff and loadable kernel modules to the Linux Device Model and sysfs.',
@@ -100,6 +111,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/00_Hardware_Boot_Sequence.md',
             conceptSummary:
               'Before a single line of Linux driver code can run, hardware firmware and bootloaders have to turn on clocks, initialize RAM, load images from storage, and jump into the kernel.',
+            image: {
+              src: '/images/courses/lkl-arm-boot.svg',
+              alt: 'ARM64 multi-stage boot chain from BootROM through SPL and U-Boot to Linux Kernel',
+              caption: 'Figure 1.1 — Multi-stage ARM64 boot chain from BootROM silicon to Linux kernel entry',
+            },
             diagram: {
               title: 'Step-by-Step ARM64 Boot Chain',
               steps: [
@@ -147,6 +163,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/00_Hardware_Boot_Sequence.md',
             conceptSummary:
               'Unlike x86 PCs where buses like PCIe can be scanned automatically, ARM chips rely on the Device Tree (DTB) passed in register x0 so Linux knows what hardware exists.',
+            image: {
+              src: '/images/courses/lkl-arm64-abi.svg',
+              alt: 'ARM64 register contract x0 holding DTB physical address and U-Boot booti sequence',
+              caption: 'Figure 1.2 — ARM64 register contract (x0 = DTB) and /chosen bootargs handoff',
+            },
             sections: [
               {
                 heading: 'The strict register contract (ARM64 ABI)',
@@ -192,6 +213,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/01_Intro_and_Modules.md',
             conceptSummary:
               'CPU hardware enforces strict privilege separation so buggy user apps crash cleanly without taking down the entire machine.',
+            image: {
+              src: '/images/courses/lkl-el0-el1-syscall.svg',
+              alt: 'Privilege escalation path from User Space EL0 via SVC syscall into Kernel Space EL1',
+              caption: 'Figure 2.1 — Crossing from User Space (EL0) into Kernel Space (EL1) via SVC/syscall',
+            },
             diagram: {
               title: 'How a User App Crosses into the Kernel',
               steps: [
@@ -243,6 +269,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/00_Basics/src/hello.c',
             conceptSummary:
               'Loadable Kernel Modules (.ko) let you insert drivers and experiments into a running Linux kernel dynamically without rebooting.',
+            image: {
+              src: '/images/courses/lkl-ko-lifecycle.svg',
+              alt: 'Kbuild compilation and runtime lifecycle of hello.ko via insmod, dmesg, and rmmod',
+              caption: 'Figure 2.2 — Building hello.ko with Kbuild and inserting it dynamically via sys_init_module()',
+            },
             sections: [
               {
                 heading: 'How Kbuild compiles out-of-tree modules',
@@ -284,6 +315,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/01_Linux_Device_Model/README.md',
             conceptSummary:
               'Even though Linux is written in C, the Linux Device Model uses an object-oriented design built around kobject, kset, and ktype to track every device and export it cleanly to /sys.',
+            image: {
+              src: '/images/courses/lkl-kobject-sysfs.svg',
+              alt: 'Sysfs /sys directory tree mapped to Linux ksets and kobjects',
+              caption: 'Figure 3.1 — How Linux Device Model ksets and kobjects map onto /sys directories',
+            },
             sections: [
               {
                 heading: 'Mapping hardware trees for power and hotplug',
@@ -310,6 +346,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/01_Linux_Device_Model/README.md',
             conceptSummary:
               'Devices and drivers do not connect directly—both register with a Bus subsystem, which matches them automatically and calls driver->probe().',
+            image: {
+              src: '/images/courses/lkl-bus-match.svg',
+              alt: 'Bus–Device–Driver matchmaking triangle showing bus_type->match() triggering driver->probe()',
+              caption: 'Figure 3.2 — Bus–Device–Driver matchmaking triangle in the Linux Device Model',
+            },
             diagram: {
               title: 'How Linux Binds a Device to a Driver',
               steps: [
@@ -355,6 +396,8 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
     language: 'C / Systems Libraries',
     level: 'Foundational',
     estimatedTime: '3 Modules • 5 Lessons',
+    coverImage: '/images/courses/plib-offsetof-math.svg',
+    coverAlt: 'Intrusive C list byte-offset container recovery diagram',
     title: 'Programmable C Data Structures Library',
     subtitle:
       'Building generic, zero-dependency linked data structures in C—from pointer lists to Linux-style intrusive offsetof() containers.',
@@ -388,6 +431,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/Makefile',
             conceptSummary:
               'Clean C libraries separate public headers (include/), private implementation (src/), test apps (App/), and cross-compiler build outputs (out/lib/).',
+            image: {
+              src: '/images/courses/plib-build-layout.svg',
+              alt: 'Static C library packaging pipeline from include/ and src/ to libprogadt.a and testApp',
+              caption: 'Figure 1.1 — Cross-compile-ready layout producing out/lib/libprogadt.a',
+            },
             sections: [
               {
                 heading: 'Cross-compile-ready Make design',
@@ -419,6 +467,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/include/slist.h',
             conceptSummary:
               'The classic way to store arbitrary data types in C is storing a void *data pointer inside each list node.',
+            image: {
+              src: '/images/courses/plib-slist-memory.svg',
+              alt: 'Pointer-based singly linked list memory diagram showing sll_node_t linking to void* user data',
+              caption: 'Figure 1.2 — Singly linked wrapper nodes pointing outward via void *data',
+            },
             sections: [
               {
                 heading: 'Tradeoffs of non-intrusive void* lists',
@@ -455,6 +508,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/src/dlist.c',
             conceptSummary:
               'In OS kernels and embedded firmware where malloc() may fail or add overhead, structs embed a dll_node_t field directly inside themselves instead of pointing outward via void*.',
+            image: {
+              src: '/images/courses/plib-dlist-intrusive.svg',
+              alt: 'Comparison of wrapper node memory allocation versus Linux-style intrusive dll_node_t layout',
+              caption: 'Figure 2.1 — Wrapper node allocation vs. zero-allocation intrusive dll_node_t',
+            },
             diagram: {
               title: 'Wrapper List vs. Intrusive List Memory Layout',
               steps: [
@@ -493,6 +551,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/include/dlist.h',
             conceptSummary:
               'If the list only links dll_node_t fields, subtracting that field’s byte offset recovers a typed pointer to the full parent struct—just like container_of() in the Linux kernel.',
+            image: {
+              src: '/images/courses/plib-offsetof-math.svg',
+              alt: 'Memory offset diagram showing subtraction of dll_node_t byte offset to recover struct start address',
+              caption: 'Figure 2.2 — Subtracting lstptr->offset recovers the enclosing parent struct pointer',
+            },
             sections: [
               {
                 heading: 'How DLIST_ITERATE_BEGIN works under the hood',
@@ -529,6 +592,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary/blob/master/App/testApp.c',
             conceptSummary:
               'Every C data structure needs a deterministic test driver checking normal paths, front/end boundary deletions, and full memory teardown.',
+            image: {
+              src: '/images/courses/plib-test-lifecycle.svg',
+              alt: 'End-to-end test execution flow in App/testApp.c from create_new_slist through free_list',
+              caption: 'Figure 3.1 — Deterministic insert, edge removal, and cleanup flow in App/testApp.c',
+            },
             sections: [
               {
                 heading: 'Walkthrough of App/testApp.c',
@@ -559,6 +627,8 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
     language: 'TypeScript / Astro',
     level: 'Intermediate',
     estimatedTime: '2 Modules • 4 Lessons',
+    coverImage: '/images/courses/web-astro-islands.svg',
+    coverAlt: 'Static Astro site pre-rendering with selective React Islands diagram',
     title: 'Zero-Backend Systems Portfolio Architecture',
     subtitle:
       'How this portfolio combines static Astro HTML, selective React islands, interactive system explorers, and free GitHub Pages CI/CD.',
@@ -592,6 +662,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/styles/global.css',
             conceptSummary:
               'Centralizing colors into :root and html.light CSS custom properties lets every page, modal, diagram, and course view switch themes immediately without flickering.',
+            image: {
+              src: '/images/courses/web-tokens-layout.svg',
+              alt: 'Theme token pipeline across Layout.astro, CSS custom properties, and 3-font typography',
+              caption: 'Figure 1.1 — Pre-paint theme initialization and CSS custom property architecture',
+            },
             sections: [
               {
                 heading: 'Intentional font pairing',
@@ -619,6 +694,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/data/projects.ts',
             conceptSummary:
               'Systems engineers rarely open-source proprietary silicon code, so the portfolio separates industry problem-solution case studies from hands-on public GitHub repos.',
+            image: {
+              src: '/images/courses/web-domain-split.svg',
+              alt: 'Architecture separating WORK_CASE_STUDIES from public GITHUB_PROJECTS course pages',
+              caption: 'Figure 1.2 — Keeping company work separate from open-source GitHub courses',
+            },
             sections: [
               {
                 heading: 'NDA-safe storytelling + transparent learning',
@@ -649,6 +729,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/pages/projects/%5Bslug%5D.astro',
             conceptSummary:
               'Astro getStaticPaths() pre-renders every open-source course route into plain HTML at build time, while React hydrates only the interactive lesson viewer and Systems Console.',
+            image: {
+              src: '/images/courses/web-astro-islands.svg',
+              alt: 'Build-time static route generation combined with client:load React interactive islands',
+              caption: 'Figure 2.1 — Pre-rendered HTML pages with selective React Islands',
+            },
             sections: [
               {
                 heading: 'Why Islands fit GitHub Pages',
@@ -670,6 +755,11 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io/blob/main/src/pages/resume.astro',
             conceptSummary:
               'Pushing to main automatically builds and deploys the site, while a dedicated /resume route outputs a print-ready PDF via browser print CSS without exposing raw phone numbers.',
+            image: {
+              src: '/images/courses/web-cicd-resume.svg',
+              alt: 'Automated GitHub Actions Node 24 build pipeline deploying static HTML to GitHub Pages CDN',
+              caption: 'Figure 2.2 — Zero-cost static CI/CD deployment and print-ready /resume workflow',
+            },
             sections: [
               {
                 heading: 'Zero manual deploy steps',

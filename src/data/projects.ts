@@ -25,6 +25,7 @@ export interface GitHubProject {
   slug?: string;
   courseUrl?: string;
   courseLabel?: string;
+  image?: string;
   name: string;
   description: string;
   html_url: string;
@@ -136,6 +137,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     slug: 'linux-kernel-lab',
     courseUrl: '/projects/linux-kernel-lab',
     courseLabel: '3 Modules • 6 Lessons',
+    image: '/images/courses/lkl-arm-boot.svg',
     name: 'linux-kernel-lab',
     description:
       'Hands-on Linux kernel engineering workspace covering kernel fundamentals, kobjects/sysfs, and the Linux Device Model.',
@@ -154,6 +156,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     slug: 'programmable-library',
     courseUrl: '/projects/programmable-library',
     courseLabel: '3 Modules • 5 Lessons',
+    image: '/images/courses/plib-offsetof-math.svg',
     name: 'ProgrammableLibrary',
     description:
       'Systems C project exploring a programmable, runtime-extensible library architecture with clean modular boundaries.',
@@ -172,6 +175,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     slug: 'sanjaysuthar-ece-github-io',
     courseUrl: '/projects/sanjaysuthar-ece-github-io',
     courseLabel: '2 Modules • 4 Lessons',
+    image: '/images/courses/web-astro-islands.svg',
     name: 'SanjaySuthar-ECE.github.io',
     description:
       'This interactive systems portfolio built with Astro, React Islands, and Tailwind CSS—deployed automatically via GitHub Actions.',

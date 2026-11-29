@@ -234,6 +234,20 @@ export default function CourseViewer({ course }: { course: RepoCourse }) {
             </p>
           </div>
 
+          {/* Self-Contained Lesson Illustration */}
+          {current.lesson.image && (
+            <figure className="mt-7 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#070B12]">
+              <img
+                src={current.lesson.image.src}
+                alt={current.lesson.image.alt}
+                className="w-full object-contain"
+              />
+              <figcaption className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 px-4 py-2.5 font-mono text-xs text-[var(--text-secondary)]">
+                {current.lesson.image.caption}
+              </figcaption>
+            </figure>
+          )}
+
           {/* Visual Step Flow Diagram */}
           {current.lesson.diagram && (
             <div className="mt-7 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/75 p-5">
