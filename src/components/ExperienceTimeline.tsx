@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, ChevronRight, MapPin, Calendar } from 'lucide-react';
+import { Briefcase, ChevronRight, MapPin, Calendar, ExternalLink } from 'lucide-react';
 import { EXPERIENCES } from '../data/profile';
 
 export default function ExperienceTimeline() {
@@ -110,14 +110,32 @@ export default function ExperienceTimeline() {
                     </button>
 
                     {isOpen && (
-                      <ul className="space-y-2 border-t border-[var(--border-subtle)] px-4 py-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                        {ws.bullets.map((b, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-emerald)]" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="border-t border-[var(--border-subtle)] px-4 py-3.5">
+                        <ul className="space-y-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                          {ws.bullets.map((b, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-emerald)]" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {ws.links && ws.links.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-3">
+                            {ws.links.map((link) => (
+                              <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-glow)] bg-[var(--accent-cyan)]/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent-cyan)] transition hover:bg-[var(--accent-cyan)]/20"
+                              >
+                                {link.label}
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
                 );

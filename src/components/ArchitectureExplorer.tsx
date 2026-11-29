@@ -32,156 +32,155 @@ const ARCH_MODES: ArchMode[] = [
   {
     id: 'datapath',
     label: 'Control & Data Path',
-    tagline: 'Pre-Silicon QEMU → Linux PCIe Driver → ARM–DSP IPC → Hexagon/QuRT DMA',
+    tagline: 'Runtime / Compiler → Linux PCIe & Memory Driver → ARM–DSP IPC → Hexagon/QuRT DMA',
     nodes: [
       {
         id: 'runtime-compiler',
-        label: 'Compiler & Runtime Control Path',
-        sublabel: 'Model Load • Activation • Cleanup • Error Propagation',
-        layer: 'HOST USER SPACE',
+        label: 'Compiler & Runtime Control Interfaces',
+        sublabel: 'Model Load • Resource Setup • Activation • Error Propagation',
+        layer: 'HOST RUNTIME & COMPILER',
         accent: 'cyan',
         overview:
-          'Owned runtime-to-firmware and compiler-to-firmware contracts across Qualcomm Cloud AI100, AI200, and AI250.',
+          'Owned runtime-to-firmware and compiler-to-firmware interfaces across Qualcomm Cloud AI100, AI200, and AI250.',
         highlights: [
-          'Defined interfaces for neural network load, resource setup, activation, and execution-state transitions.',
-          'Enabled compiler-generated workloads to configure DMA engines, transfer dependencies, and hardware sync.',
-          'Built QEMU-based virtual PCIe device models to validate host control paths before silicon arrival.',
+          'Developed runtime-to-firmware flows for neural network load, resource setup, activation, execution-state transitions, cleanup, and error propagation.',
+          'Built firmware interfaces enabling compiler-generated workloads to configure DMA engines, transfer dependencies, and hardware synchronization.',
+          'Modeled AI100 and NIC PCIe endpoints in QEMU to validate host-to-device control paths, registers, and interrupts pre-silicon.',
         ],
-        protocols: ['Compiler Workloads', 'QEMU PCIe Model', 'State Machines', 'Error Propagation'],
+        protocols: ['Runtime Control', 'Compiler Workloads', 'QEMU Pre-Silicon', 'Error Propagation'],
       },
       {
-        id: 'pcie-ipc',
-        label: 'PCIe EPC/EPF & Shared-Memory ARM–DSP IPC',
-        sublabel: 'BAR/MMIO • MSI/IRQ • Concurrent Work Descriptors',
-        layer: 'BUS & IPC LAYER',
+        id: 'arm-dsp-ipc',
+        label: 'ARM–DSP Shared-Memory IPC',
+        sublabel: 'Synchronized Work Descriptors • Concurrent DSP Dispatch',
+        layer: 'SOC IPC LAYER',
         accent: 'emerald',
         overview:
-          'Eliminated serialized peer-to-peer communication bottlenecks by designing synchronized shared-memory IPC between ARM and Hexagon DSPs.',
+          'Designed a shared-memory software protocol between ARM and Hexagon DSPs inside the accelerator subsystem.',
         highlights: [
-          'Brought up Linux PCIe Endpoint Controller (EPC) & Endpoint Function (EPF) stacks and BAR/ATU mappings.',
-          'Designed synchronized work descriptors and shared notification points so all DSP workers consume metadata concurrently.',
-          'Implemented MMAP/TLB handling, address translation, and DDR ECC bad-page retirement flows.',
+          'Used synchronized work descriptors and shared notification points so all DSP workers consume workload metadata concurrently.',
+          'Improved multi-worker scalability by eliminating serialized peer-to-peer communication paths.',
+          'Implemented MMAP/TLB handling, address translation, page-size alignment, and static/dynamic memory mappings.',
         ],
-        protocols: ['PCIe RC/EP', 'BAR/MMIO', 'ATU Translation', 'Shared-Memory IPC'],
+        protocols: ['ARM–DSP IPC', 'Work Descriptors', 'MMAP / TLB', 'Address Translation'],
       },
       {
         id: 'qurt-dma',
-        label: 'Hexagon / QuRT RTOS & DMA Execution Engine',
-        sublabel: 'Command Processors • Async Queues • Barriers • JTAG RAS',
-        layer: 'ACCELERATOR FIRMWARE',
+        label: 'Hexagon / QuRT NSP Firmware & DMA Engines',
+        sublabel: 'Root & User Domains • Command Processors • DDR ECC RAS',
+        layer: 'NSP FIRMWARE & RTOS',
         accent: 'amber',
         overview:
-          'Developed low-level Hexagon/QuRT firmware across root and user-process domains driving DMA-based neural network execution.',
+          'Developed low-level Hexagon/QuRT firmware across Neural Signal Processor (NSP) root and user-process domains.',
         highlights: [
-          'Designed multi-threaded command processors with asynchronous work queues, custom-operator dispatch, and watchdogs.',
-          'Implemented fault-handling, DDR ECC page retirement, subsystem recovery, and JTAG/TRACE32 debug flows.',
-          'Built AI-assisted crash-dump triage tools correlating call stacks, register state, and firmware traces.',
+          'Implemented interrupt/IRQ handling, memory-mapping APIs, execution-state management, and accelerator resource access.',
+          'Designed multi-threaded command processors with asynchronous work queues, custom-operator dispatch, thread priorities, watchdogs, and barrier sync.',
+          'Developed DDR ECC page-retirement flows, bad-page avoidance, and subsystem recovery/debug workflows using JTAG/TRACE32.',
         ],
-        protocols: ['Hexagon / QuRT', 'DMA Engines', 'EDAC / RAS', 'JTAG / TRACE32'],
+        protocols: ['Hexagon / QuRT', 'DMA Engines', 'DDR ECC / RAS', 'JTAG / TRACE32'],
       },
     ],
   },
   {
     id: 'scaleout',
     label: '192+ Device Scale-Out',
-    tagline: 'Model-Agnostic Tensor Slicing • NCCL-Like Collectives • RDMA/RoCE KV-Cache',
+    tagline: 'PCIe Switch P2P (192+ Devices) • NCCL-Like Collectives • RDMA/RoCE KV-Cache',
     nodes: [
       {
         id: 'tensor-fabric',
         label: 'PCIe Switch Fabric (192+ Accelerators)',
-        sublabel: 'PCIe P2P • DMA Bridges • Push/Pull Transfer Models',
-        layer: 'INTRA-NODE / RACK FABRIC',
+        sublabel: 'Tensor-Sliced Inference • PCIe P2P/DMA • DMA Bridges',
+        layer: 'INTRA-FABRIC SCALE-OUT',
         accent: 'cyan',
         overview:
-          'Scaled tensor-sliced billion-parameter inference across 192+ accelerators interconnected via PCIe switch fabrics.',
+          'Designed and scaled model-agnostic tensor-sliced inference firmware across 192+ accelerators connected over a PCIe switch fabric.',
         highlights: [
-          'Integrated PCIe P2P/DMA, DMA-bridge programming, semaphore & doorbell synchronization.',
-          'Designed topology-aware interfaces linking Linux runtime, compiler schedules, and multi-device firmware.',
-          'Discovered internal IP RTL and PCIe ATU hardware bugs via stress & error-injection workloads.',
+          'Integrated PCIe P2P/DMA, DMA-bridge programming, semaphore and doorbell synchronization, and push/pull transfer models.',
+          'Built topology-aware interfaces coordinating execution and data movement with the Linux runtime and compiler for billion-parameter models.',
+          'Developed PCIe P2P stress workloads for device-to-device validation, throughput/latency measurement, and error injection.',
         ],
-        protocols: ['PCIe P2P', 'Switch Fabrics', 'DMA Bridges', 'Doorbells'],
+        protocols: ['PCIe P2P', 'Switch Fabrics', 'DMA Bridges', 'Doorbells & Semaphores'],
       },
       {
         id: 'collectives',
         label: 'NCCL-Like Collective Firmware Library',
-        sublabel: 'JIT Workload Execution • Synchronization • Completions',
-        layer: 'COLLECTIVE ENGINE',
+        sublabel: 'High-Throughput Collectives • JIT Workload Execution',
+        layer: 'COLLECTIVE COMMUNICATION',
         accent: 'emerald',
         overview:
-          'Engineered a high-throughput collective communication firmware library enabling coordinated multi-device inference.',
+          'Built an NCCL-like firmware library for high-throughput collective data movement and synchronization across accelerator devices.',
         highlights: [
-          'Delivered low-latency collective primitives and barrier synchronization across accelerator rings/meshes.',
-          'Supported JIT workload execution without bouncing control back through the host CPU.',
-          'Validated throughput, latency, and topology-dependent behavior under stress workloads.',
+          'Enabled JIT workload execution and synchronized collective operations over the multi-device PCIe fabric.',
+          'Validated topology-dependent behavior, synchronization, and completions across large multi-device topologies.',
         ],
-        protocols: ['AllReduce / Collectives', 'JIT Dispatch', 'Semaphores', 'Completions'],
+        protocols: ['Collectives', 'JIT Execution', 'Synchronization', 'Completions'],
       },
       {
         id: 'roce-kvcache',
-        label: 'NIC-Agnostic RDMA / RoCEv2 KV-Cache Engine',
-        sublabel: 'GPU-Direct-Async-Style • RC Queue Pairs • WQE / CQE',
-        layer: 'INTER-NODE SCALE-OUT',
+        label: 'NIC-Agnostic RDMA / RoCE KV-Cache Engine',
+        sublabel: 'GPU-Direct-Async-Style • RC Queue Pairs • RTL/ATU Debug',
+        layer: 'DISTRIBUTED KV-CACHE',
         accent: 'amber',
         overview:
-          'Built accelerator-initiated KV-cache transfer infrastructure over RDMA/RoCE between distributed inference stages.',
+          'Built NIC-agnostic RDMA/RoCE infrastructure for GPU-Direct-Async-style, accelerator-initiated KV-cache transfer between distributed inference stages.',
         highlights: [
-          'Architected GPU-Direct-Async-style data movement minimizing host CPU involvement during KV-cache exchange.',
-          'Debugged RoCE RC Queue Pair bring-up (INIT/RTR/RTS), CQ/SQ setup, WQE posting, CQE parsing, PSN/GID/MTU.',
-          'Resolved completion stalls, doorbell race conditions, and NIC/firmware interoperability errors.',
+          'Minimized host CPU involvement across distributed inference stages via accelerator-initiated RDMA/RoCE transfers.',
+          'Debugged RC Queue Pair creation and INIT/RTR/RTS transitions, CQ/SQ setup, WQE posting, CQE parsing, doorbells, producer/consumer indices, PSN, GID, and MTU.',
+          'Isolated completion stalls, NIC/firmware errors, and uncovered hardware bugs in internal IP RTL and PCIe ATU with silicon teams.',
         ],
-        protocols: ['RDMA / RoCEv2', 'RC Queue Pairs', 'WQE / CQE', 'KV-Cache Transfer'],
+        protocols: ['RDMA / RoCE', 'RC Queue Pairs', 'WQE / CQE', 'PCIe ATU & RTL Debug'],
       },
     ],
   },
   {
     id: 'virtualization',
-    label: 'SR-IOV, SMMU & TrustZone',
-    tagline: 'Primary/Secondary VM Isolation • SMMUv3 IOVA • Secure Boot & Model Weights',
+    label: 'AI200 Virt, SMMU & Trust',
+    tagline: 'Linux PCIe EPC/EPF & SMMUv3 → SR-IOV & Gunyah PVM/SVM → ARM Root-of-Trust & MPU',
     nodes: [
       {
-        id: 'sriov-gunyah',
-        label: 'SR-IOV & Gunyah / KVM Hypervisor',
-        sublabel: 'PF (Primary VM) • VF (Secondary VM) • VFLR • VirtIO',
-        layer: 'HYPERVISOR & VM ISOLATION',
+        id: 'epc-smmu',
+        label: 'Linux PCIe Endpoint & SMMUv3 Memory Stack',
+        sublabel: 'EPC / EPF Drivers • BAR / ATU • SMMUv3 IOVA • Kernel Drivers',
+        layer: 'LINUX KERNEL & IOMMU',
         accent: 'cyan',
         overview:
-          'Enabled full multi-tenant accelerator virtualization on AI200 using SR-IOV and Gunyah hypervisor isolation.',
+          'Brought up the AI200 PCIe endpoint stack on Linux alongside SMMUv3 DMA isolation and platform reliability drivers.',
         highlights: [
-          'Assigned Physical Function (PF) ownership to Primary VM and Virtual Function (VF) probing to Secondary VMs.',
-          'Implemented dynamic device/resource lending, IRQ lending, and Function Level Reset (VFLR) recovery.',
-          'Enabled guest-side VirtIO interfaces for clean VM-to-device inference execution.',
+          'Brought up Linux PCIe Endpoint Controller (EPC) and Endpoint Function (EPF) drivers, device enumeration, and BAR/resource configuration.',
+          'Implemented the AI200 memory-management driver and enabled SMMUv3 for device DMA access, handling IOVA mappings and alignment constraints.',
+          'Developed PCIe DMA bridge, SPI-NOR flash, MTD, EDAC, and RAS kernel drivers; debugged SMMUv3 faults and ATU translation issues.',
         ],
-        protocols: ['SR-IOV PF/VF', 'Gunyah / KVM', 'VFLR Recovery', 'VirtIO'],
+        protocols: ['PCIe EPC / EPF', 'SMMUv3 / IOVA', 'SPI-NOR / MTD', 'EDAC / RAS'],
       },
       {
-        id: 'smmuv3',
-        label: 'SMMUv3 / IOMMU Memory Management',
-        sublabel: 'IOVA Mappings • Page Alignment • DMA Buffer Isolation',
-        layer: 'MEMORY TRANSLATION',
+        id: 'sriov-gunyah',
+        label: 'SR-IOV & Gunyah Hypervisor Virtualization',
+        sublabel: 'PF (PVM) • VF (SVM) • PVM→SVM Lending • VFLR • VirtIO',
+        layer: 'HYPERVISOR & VF ISOLATION',
         accent: 'emerald',
         overview:
-          'Designed and implemented the AI200 memory-management driver and SMMUv3 enablement for safe device DMA.',
+          'Enabled full multi-VM accelerator virtualization on AI200 with PF ownership in Primary VM and isolated inference in Secondary VMs.',
         highlights: [
-          'Managed IOVA mappings, page-size alignment constraints, and buffer lifetimes across accelerator subsystems.',
-          'Isolated SMMUv3 translation faults, DMA corruption, and memory hangs across kernel and firmware.',
-          'Built SPI-NOR/MTD, EDAC, and RAS kernel drivers supporting platform reliability.',
+          'Developed PF/VF initialization, enumeration, resource assignment, and VFLR recovery flows.',
+          'Enabled dynamic device/resource lending and IRQ lending from Primary VM (PVM) to Secondary VMs (SVM) for isolated VF inference.',
+          'Enabled guest-side VirtIO interfaces for clean VM-to-device communication under Gunyah.',
         ],
-        protocols: ['SMMUv3', 'IOVA / DMA', 'EDAC / RAS', 'Linux Memory Mgmt'],
+        protocols: ['SR-IOV PF / VF', 'Gunyah / KVM', 'VFLR Recovery', 'VirtIO & IRQ Lending'],
       },
       {
-        id: 'trustzone-mpu',
-        label: 'ARM TrustZone Secure Boot & Encrypted Inference',
-        sublabel: 'Root-of-Trust • Remoteproc • MPU Weight Protection',
-        layer: 'HARDWARE ROOT OF TRUST',
+        id: 'trust-mpu',
+        label: 'ARM Root-of-Trust Boot & MPU Secure Execution',
+        sublabel: 'Authenticated Remoteproc • Protected DDR • Weight/Output Crypto',
+        layer: 'SECURE BOOT & EXECUTION',
         accent: 'amber',
         overview:
-          'Integrated end-to-end hardware trust from authenticated firmware boot through encrypted neural network execution.',
+          'Implemented authenticated NSP firmware boot and MPU-isolated confidential model execution on AI200.',
         highlights: [
-          'Integrated ARM Root-of-Trust with reset-controlled authenticated remoteproc boot of NSP firmware.',
-          'Developed MPU-based isolation of secure/non-secure memory with on-device decryption of weights into protected DDR.',
-          'Propagated user keys into NSP firmware and securely re-encrypted outputs prior to host transfer.',
+          'Integrated ARM Root-of-Trust with authenticated, reset-controlled remote boot of NSP firmware using remoteproc, DMA, and mailbox IPC.',
+          'Developed firmware support for secure model execution using MPU-based isolation of secure/non-secure memory.',
+          'Implemented on-device decryption of model weights and I/O into protected DDR, user-key propagation to NSP, and secure re-encryption of outputs.',
         ],
-        protocols: ['ARM TrustZone', 'OP-TEE', 'MPU Isolation', 'Remoteproc'],
+        protocols: ['ARM Root-of-Trust', 'Remoteproc', 'MPU Isolation', 'Encrypted Weights'],
       },
     ],
   },
@@ -238,12 +237,11 @@ export default function ArchitectureExplorer() {
             Inside the AI Accelerator Stack
           </h2>
           <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Switch architecture views and click any hardware or firmware block below to inspect
-            what I designed, brought up, and scaled.
+            Switch architecture views and click any layer below to inspect the exact subsystems,
+            protocols, and firmware/driver ownership.
           </p>
         </div>
 
-        {/* Mode Switcher */}
         <div className="flex flex-wrap gap-2">
           {ARCH_MODES.map((m) => {
             const active = m.id === modeId;
@@ -268,12 +266,10 @@ export default function ArchitectureExplorer() {
         </div>
       </div>
 
-      {/* Interactive Panel */}
       <div className="grid gap-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-5 backdrop-blur-sm lg:grid-cols-12 lg:p-6">
-        {/* Left: Interactive Block Diagram */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div className="mb-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-2 font-mono text-[11px] text-[var(--text-muted)]">
-            <span className="text-[var(--accent-emerald)]">SIGNAL_PATH:</span> {currentMode.tagline}
+            <span className="text-[var(--accent-emerald)]">ARCHITECTURE:</span> {currentMode.tagline}
           </div>
 
           <div className="space-y-2.5">
@@ -318,7 +314,6 @@ export default function ArchitectureExplorer() {
           </div>
         </div>
 
-        {/* Right: Engineering Deep-Dive Inspector */}
         <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 p-5 lg:col-span-7 lg:p-6">
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -339,7 +334,7 @@ export default function ArchitectureExplorer() {
 
             <div className="mt-5 space-y-3">
               <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Engineering Ownership & Impact
+                Engineering Ownership & Deliverables
               </div>
               <ul className="space-y-2.5">
                 {activeNode.highlights.map((item, idx) => (

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <rect width="640" height="320" rx="16" fill="#070B12"/>
+  <path d="M0 40H640M0 80H640M0 120H640M0 160H640M0 200H640M0 240H640M0 280H640" stroke="#22D3EE" stroke-opacity="0.06"/>
+  <rect x="44" y="42" width="260" height="108" rx="10" fill="#0D1420" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="60" y="68" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700">NXP i.MX8MM • CORTEX-A72 / A53</text>
+  <text x="60" y="92" fill="#F1F5F9" font-family="sans-serif" font-size="13" font-weight="700">Linux / QNX BSP &amp; Drivers</text>
+  <text x="60" y="112" fill="#94A3B8" font-family="monospace" font-size="10">V4L2 MIPI-CSI/DSI • ALSA • GStreamer</text>
+  <text x="60" y="128" fill="#10B981" font-family="monospace" font-size="10">U-Boot • Yocto • ~30% Faster Boot</text>
+
+  <rect x="336" y="42" width="260" height="108" rx="10" fill="#0D1420" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="352" y="68" fill="#10B981" font-family="monospace" font-size="11" font-weight="700">CORTEX-M4 • LK KERNEL RTOS</text>
+  <text x="352" y="92" fill="#F1F5F9" font-family="sans-serif" font-size="13" font-weight="700">Immersiv3D Audio Engine</text>
+  <text x="352" y="112" fill="#94A3B8" font-family="monospace" font-size="10">Dolby • DTS • Fraunhofer Codecs</text>
+  <text x="352" y="128" fill="#22D3EE" font-family="monospace" font-size="10">Virtual Linux Sound Driver Layer</text>
+
+  <path d="M304 96H336" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="44" y="178" width="552" height="100" rx="12" fill="#0D1420" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="64" y="206" fill="#F59E0B" font-family="monospace" font-size="11" font-weight="700">JAILHOUSE STATIC HYPERVISOR &amp; OP-TEE SECURE OS</text>
+  <text x="64" y="230" fill="#F1F5F9" font-family="sans-serif" font-size="13" font-weight="600">RTOS + Linux Partitioned Coexistence • Linux ↔ TEE Secure-World IPC</text>
+  <text x="64" y="254" fill="#94A3B8" font-family="monospace" font-size="10">SPI / I2C / UART Bring-Up • SDMA Scripts • Custom Yocto Layers • Secure Boot</text>
+</svg>

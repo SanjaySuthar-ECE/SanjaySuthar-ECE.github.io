@@ -11,7 +11,7 @@ interface ConsoleLine {
 const INITIAL_LINES: ConsoleLine[] = [
   {
     type: 'accent',
-    text: 'SANJAY_SYS_CONSOLE v2.6 — AI Accelerator & Systems Portfolio Shell',
+    text: 'SANJAY_SYS_CONSOLE — Systems & AI Accelerator Portfolio Shell',
   },
   {
     type: 'out',
@@ -24,7 +24,7 @@ const QUICK_COMMANDS = [
   'ls projects',
   'inspect roce',
   'inspect smmu',
-  'skills pcie',
+  'inspect nxp',
   'certs',
 ];
 
@@ -81,9 +81,10 @@ export default function CommandConsoleModal() {
       next.push(
         { type: 'out', text: 'Available commands:' },
         { type: 'out', text: '  whoami          — Role, tenure & location summary' },
-        { type: 'out', text: '  ls projects     — List flagship architecture case studies & repos' },
-        { type: 'out', text: '  inspect roce    — Deep dive into RDMA/RoCE KV-cache scale-out' },
-        { type: 'out', text: '  inspect smmu    — Deep dive into AI200 PCIe EPC/EPF & SMMUv3' },
+        { type: 'out', text: '  ls projects     — List case studies & GitHub repositories' },
+        { type: 'out', text: '  inspect roce    — PCIe P2P (192+ devices) & RDMA/RoCE KV-cache' },
+        { type: 'out', text: '  inspect smmu    — AI200 Linux PCIe EPC/EPF, SMMUv3 & SR-IOV' },
+        { type: 'out', text: '  inspect nxp     — i.MX8MM Immersiv3D, Jailhouse, BSP & OP-TEE' },
         { type: 'out', text: '  skills <topic>  — Filter technical stack (e.g. pcie, rtos, kernel)' },
         { type: 'out', text: '  certs           — List certifications & education' },
         { type: 'out', text: '  goto <section>  — Jump to architecture | projects | experience | skills | contact' },
@@ -104,18 +105,27 @@ export default function CommandConsoleModal() {
       });
     } else if (lower === 'inspect roce') {
       next.push(
-        { type: 'accent', text: '[SUBSYSTEM: NIC-Agnostic RDMA/RoCEv2 KV-Cache Scale-Out]' },
-        { type: 'out', text: '• Pattern: GPU-Direct-Async-style accelerator-initiated transfers' },
-        { type: 'out', text: '• Bring-up: RC Queue Pairs (INIT/RTR/RTS), CQ/SQ, WQE posting, CQE parsing' },
-        { type: 'out', text: '• Scale: 192+ accelerators across PCIe switch fabrics & RoCE nodes' },
-        { type: 'out', text: '• Wins: Isolated RTL & PCIe ATU HW bugs with silicon teams' }
+        { type: 'accent', text: '[SUBSYSTEM: 192+ PCIe P2P Scale-Out & RDMA/RoCE KV-Cache]' },
+        { type: 'out', text: '• PCIe Switch Fabric: Tensor-sliced inference across 192+ accelerators + NCCL-like collectives' },
+        { type: 'out', text: '• KV-Cache Scale-Out: NIC-agnostic RDMA/RoCE GPU-Direct-Async-style accelerator-initiated transfers' },
+        { type: 'out', text: '• RoCE Bring-Up: RC Queue Pairs (INIT/RTR/RTS), CQ/SQ, WQE/CQE, doorbells, PSN/GID/MTU' },
+        { type: 'out', text: '• Silicon Wins: Isolated HW bugs in internal IP RTL & PCIe ATU under stress workloads' }
       );
     } else if (lower === 'inspect smmu') {
       next.push(
-        { type: 'accent', text: '[SUBSYSTEM: AI200 Linux PCIe Endpoint, SMMUv3 & SR-IOV]' },
-        { type: 'out', text: '• Stack: Linux PCIe EPC/EPF drivers, BAR/ATU translation, DMA bridges' },
-        { type: 'out', text: '• Isolation: SMMUv3 IOVA mappings + SR-IOV PF (PVM) / VF (SVM) + VFLR' },
-        { type: 'out', text: '• Security: ARM Root-of-Trust remoteproc boot + MPU encrypted model execution' }
+        { type: 'accent', text: '[SUBSYSTEM: AI200 Linux PCIe Endpoint, SMMUv3, SR-IOV & Trust]' },
+        { type: 'out', text: '• Linux Stack: PCIe EPC/EPF drivers, BAR/resource config, SPI-NOR/MTD/EDAC/RAS drivers' },
+        { type: 'out', text: '• Isolation: SMMUv3 IOVA/DMA mappings + SR-IOV PF (PVM) / VF (SVM) + VFLR & IRQ lending' },
+        { type: 'out', text: '• Hypervisor: Gunyah PVM/SVM assignment + guest-side VirtIO interfaces' },
+        { type: 'out', text: '• Trust: ARM Root-of-Trust remoteproc NSP boot + MPU encrypted weights/I/O execution' }
+      );
+    } else if (lower === 'inspect nxp') {
+      next.push(
+        { type: 'accent', text: '[SUBSYSTEM: NXP i.MX8MM Immersiv3D, Jailhouse & BSP]' },
+        { type: 'out', text: '• Multimedia: Low-latency Immersiv3D audio on LK kernel (Dolby, DTS, Fraunhofer)' },
+        { type: 'out', text: '• Virtualization: Jailhouse static hypervisor (M4 RTOS + A72 Linux) + virtual sound driver' },
+        { type: 'out', text: '• Drivers & BSP: MIPI-CSI/DSI, V4L2/ALSA, U-Boot, Yocto, SDMA (~30% faster boot)' },
+        { type: 'out', text: '• Security: OP-TEE secure OS bring-up, TEE apps, Linux ↔ TEE IPC & secure boot' }
       );
     } else if (lower.startsWith('skills')) {
       const q = lower.replace('skills', '').trim();
@@ -176,11 +186,10 @@ export default function CommandConsoleModal() {
         className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border-glow)] bg-[var(--bg-primary)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3">
           <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent-cyan)]">
             <Terminal className="h-4 w-4" />
-            <span>sanjay@ai-accelerator-lab:~</span>
+            <span>sanjay@systems-lab:~</span>
           </div>
           <button
             type="button"
@@ -192,7 +201,6 @@ export default function CommandConsoleModal() {
           </button>
         </div>
 
-        {/* Quick macros */}
         <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 px-4 py-2">
           <span className="mr-1 flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
             <Sparkles className="h-3 w-3 text-[var(--accent-amber)]" />
@@ -210,7 +218,6 @@ export default function CommandConsoleModal() {
           ))}
         </div>
 
-        {/* Output */}
         <div className="flex-1 space-y-1.5 overflow-y-auto p-4 font-mono text-xs leading-relaxed">
           {lines.map((line, i) => (
             <div
@@ -229,7 +236,6 @@ export default function CommandConsoleModal() {
           <div ref={bottomRef} />
         </div>
 
-        {/* Input */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -243,7 +249,7 @@ export default function CommandConsoleModal() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Type a command (e.g. help, whoami, inspect roce, goto projects)..."
+            placeholder="Type a command (e.g. help, whoami, inspect roce, inspect nxp)..."
             className="flex-1 bg-transparent font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none"
           />
           <button

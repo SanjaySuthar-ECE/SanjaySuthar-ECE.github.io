@@ -50,8 +50,9 @@ const FALLBACK_REPOS: GitHubRepo[] = [
 const CATEGORIES = [
   'All',
   'Scale-Out & PCIe',
-  'Firmware & Virtualization',
-  'Diagnostics & AI',
+  'Firmware & Bring-Up',
+  'Virtualization & Security',
+  'Embedded & AI Tooling',
   'Open Source',
 ] as const;
 
@@ -174,6 +175,16 @@ export default function ProjectShowcase() {
             className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-5 text-left transition hover:-translate-y-1 hover:border-[var(--border-glow)] hover:shadow-xl"
           >
             <div>
+              {study.image && (
+                <div className="mb-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+                  <img
+                    src={study.image}
+                    alt={`${study.title} architecture diagram`}
+                    loading="lazy"
+                    className="h-32 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                  />
+                </div>
+              )}
               <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                   {study.badge}
@@ -307,6 +318,16 @@ export default function ProjectShowcase() {
               {selected.summary}
             </p>
 
+            {selected.image && (
+              <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+                <img
+                  src={selected.image}
+                  alt={`${selected.title} architecture diagram`}
+                  className="w-full object-cover"
+                />
+              </div>
+            )}
+
             <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
               <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Key Architectural Components
@@ -333,16 +354,28 @@ export default function ProjectShowcase() {
                 ))}
               </div>
 
-              {selected.repoUrl && (
-                <a
-                  href={selected.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-cyan)] px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:opacity-90"
-                >
-                  Open Repository <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
+              <div className="flex flex-wrap gap-2">
+                {selected.referenceUrl && (
+                  <a
+                    href={selected.referenceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-glow)] bg-[var(--accent-cyan)]/10 px-3.5 py-2 text-xs font-bold text-[var(--accent-cyan)] transition hover:bg-[var(--accent-cyan)]/20"
+                  >
+                    {selected.referenceLabel || 'Official Reference'} <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                {selected.repoUrl && (
+                  <a
+                    href={selected.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-cyan)] px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:opacity-90"
+                  >
+                    Open Repository <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
