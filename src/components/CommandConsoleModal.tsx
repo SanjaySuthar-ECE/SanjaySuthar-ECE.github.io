@@ -88,7 +88,7 @@ export default function CommandConsoleModal() {
         { type: 'out', text: '  inspect nxp     — i.MX8MM Immersiv3D, Jailhouse, BSP & OP-TEE' },
         { type: 'out', text: '  skills <topic>  — Filter technical stack (e.g. pcie, rtos, kernel)' },
         { type: 'out', text: '  certs           — List certifications & education' },
-        { type: 'out', text: '  goto <section>  — Jump to about | architecture | experience | projects | skills | contact' },
+        { type: 'out', text: '  goto <section>  — Jump to work | architecture | projects | about | contact' },
         { type: 'out', text: '  clear           — Reset terminal output' }
       );
     } else if (lower === 'whoami') {
@@ -98,10 +98,10 @@ export default function CommandConsoleModal() {
         { type: 'out', text: PROFILE.summary }
       );
     } else if (lower === 'ls work') {
-      WORK_CASE_STUDIES.forEach((p, idx) => {
+      WORK_CASE_STUDIES.forEach((p) => {
         next.push({
           type: 'out',
-          text: `[0${idx + 1}] (${p.company}) ${p.title} — ${p.impact}`,
+          text: `[${p.index}] (${p.company}) ${p.title} — ${p.impactMetric}`,
         });
       });
     } else if (lower === 'ls projects') {
@@ -169,7 +169,7 @@ export default function CommandConsoleModal() {
       } else {
         next.push({
           type: 'out',
-          text: `Section '#${sec}' not found. Try: architecture, projects, experience, skills, contact`,
+          text: `Section '#${sec}' not found. Try: work, architecture, projects, about, contact`,
         });
       }
     } else {

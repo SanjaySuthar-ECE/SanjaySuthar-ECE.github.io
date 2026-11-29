@@ -2,11 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar';
 import CommandConsoleModal from '../components/CommandConsoleModal';
+import SelectedWork from '../components/SelectedWork';
 import ArchitectureExplorer from '../components/ArchitectureExplorer';
 import GitHubProjects from '../components/GitHubProjects';
-import ExperienceTimeline from '../components/ExperienceTimeline';
-import SkillsMatrix from '../components/SkillsMatrix';
-import { PROFILE } from '../data/profile';
+import { PROFILE, SKILL_DOMAINS } from '../data/profile';
 ---
 
 <Layout>
@@ -14,263 +13,258 @@ import { PROFILE } from '../data/profile';
   <CommandConsoleModal client:load />
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="relative mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20">
-      <div class="grid items-center gap-10 lg:grid-cols-12">
-        <!-- Left: Headline & Summary -->
-        <div class="lg:col-span-7">
-          <div
-            class="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-glow)] bg-[var(--accent-cyan)]/10 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[var(--accent-cyan)]"
-          >
-            <span class="h-2 w-2 rounded-full bg-[var(--accent-emerald)] animate-pulse"></span>
-            LEAD SYSTEMS SOFTWARE ENGINEER • BANGALORE, INDIA
+    <!-- Editorial Hero -->
+    <section class="mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28">
+      <div class="grid items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="mb-6 flex items-center gap-3 font-mono text-xs tracking-widest text-[var(--accent-cyan)]">
+            <span>LEAD SYSTEMS SOFTWARE ENGINEER</span>
+            <span class="text-[var(--text-muted)]">/</span>
+            <span class="text-[var(--text-secondary)]">8+ YEARS</span>
           </div>
 
-          <h1 class="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-            Architecting{' '}
-            <span class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-300 bg-clip-text text-transparent">
-              AI Accelerators
+          <h1 class="text-4xl font-bold leading-[1.06] tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
+            I engineer the software layer where{' '}
+            <span class="font-serif-editorial italic font-normal text-[var(--accent-cyan)]">
+              silicon
             </span>{' '}
-            from Silicon to Scale-Out.
+            meets{' '}
+            <span class="font-serif-editorial italic font-normal text-[var(--accent-emerald)]">
+              scale.
+            </span>
           </h1>
 
-          <p class="mt-4 font-mono text-xs font-medium tracking-wide text-[var(--accent-emerald)] sm:text-sm">
-            {PROFILE.subtitle}
+          <p class="mt-7 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+            From pre-silicon QEMU device models to 192-accelerator PCIe fabrics, RDMA/RoCE
+            KV-cache transfer, and SR-IOV virtualization—I build the firmware, Linux kernel stacks,
+            and diagnostic systems that power AI compute.
           </p>
 
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-            {PROFILE.summary}
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-3">
+          <div class="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href="#architecture"
-              class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-cyan)] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:opacity-90"
+              href="#work"
+              class="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--bg-primary)] transition hover:opacity-90"
             >
-              Explore System Stack
+              Selected Work ↓
             </a>
             <button
               type="button"
               onclick="window.dispatchEvent(new CustomEvent('open-systems-console'))"
-              class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-glow)] bg-[var(--bg-secondary)] px-4 py-3 font-mono text-xs font-semibold text-[var(--accent-cyan)] transition hover:bg-[var(--bg-elevated)]"
+              class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-5 py-3 font-mono text-xs text-[var(--text-secondary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
             >
-              <span>$ open_console</span>
-              <kbd class="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
-                ⌘K
-              </kbd>
+              <span>$ open_shell</span>
+              <kbd class="text-[10px] text-[var(--text-muted)]">⌘K</kbd>
             </button>
             <a
               href={PROFILE.resumeUrl}
-              class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)]"
+              class="font-mono text-xs text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition hover:text-[var(--accent-cyan)]"
             >
-              View Resume
+              Full Resume →
             </a>
           </div>
         </div>
 
-        <!-- Right: Interactive Silicon Telemetry Card -->
-        <div class="lg:col-span-5">
-          <div class="overflow-hidden rounded-2xl border border-[var(--border-glow)] bg-[var(--bg-secondary)]/90 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-2.5">
-              <div class="flex items-center gap-1.5">
-                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-              </div>
-              <span class="font-mono text-[10px] text-[var(--text-muted)]">
-                accel_telemetry.sys
-              </span>
+        <!-- Minimal Editorial Index Card -->
+        <div class="lg:col-span-4">
+          <div class="border-l border-[var(--border-subtle)] pl-6">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
+              Focus Areas
             </div>
-
-            <div class="space-y-3 p-5 font-mono text-xs">
-              <div class="text-[var(--accent-emerald)]">$ cat /proc/sanjay/capabilities</div>
-              <div class="space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/75 p-3.5 text-[11px] leading-relaxed">
-                <div>
-                  <span class="text-[var(--text-muted)]">SILICON_GEN:</span>{' '}
-                  <span class="text-[var(--text-primary)]">Cloud AI100, AI200, AI250</span>
-                </div>
-                <div>
-                  <span class="text-[var(--text-muted)]">SCALE_OUT_P2P:</span>{' '}
-                  <span class="text-[var(--accent-cyan)]">192+ Devices (PCIe Switch Fabric)</span>
-                </div>
-                <div>
-                  <span class="text-[var(--text-muted)]">KV_CACHE_RDMA:</span>{' '}
-                  <span class="text-[var(--text-primary)]">NIC-Agnostic RDMA / RoCE</span>
-                </div>
-                <div>
-                  <span class="text-[var(--text-muted)]">VIRT_IOMMU:</span>{' '}
-                  <span class="text-[var(--text-primary)]">EPC/EPF, SMMUv3, SR-IOV, Gunyah</span>
-                </div>
-                <div>
-                  <span class="text-[var(--text-muted)]">RTOS_IPC:</span>{' '}
-                  <span class="text-[var(--text-primary)]">Hexagon/QuRT, ARM–DSP Shared Mem</span>
-                </div>
-                <div>
-                  <span class="text-[var(--text-muted)]">TRUST_BOOT:</span>{' '}
-                  <span class="text-[var(--accent-amber)]">ARM RoT, Remoteproc, MPU Weights</span>
-                </div>
-                <div>
-                  <span class="text-[var(--text-muted)]">EMBEDDED_BSP:</span>{' '}
-                  <span class="text-[var(--accent-emerald)]">NXP i.MX8MM, Jailhouse, OP-TEE</span>
-                </div>
+            <dl class="mt-4 space-y-4 font-mono text-xs">
+              <div>
+                <dt class="text-[var(--text-muted)]">01 / ACCELERATORS</dt>
+                <dd class="mt-0.5 text-[var(--text-primary)]">Cloud AI100, AI200, AI250</dd>
               </div>
-
-              <div class="flex items-center justify-between pt-1 text-[11px] text-[var(--text-muted)]">
-                <span>Press <kbd class="rounded border border-[var(--border-subtle)] px-1 text-[var(--text-primary)]">⌘K</kbd> to query interactively</span>
-                <a href="#projects" class="text-[var(--accent-cyan)] hover:underline">
-                  ls projects →
-                </a>
+              <div>
+                <dt class="text-[var(--text-muted)]">02 / INTERCONNECTS</dt>
+                <dd class="mt-0.5 text-[var(--accent-cyan)]">192+ PCIe P2P &amp; RDMA/RoCE</dd>
               </div>
-            </div>
+              <div>
+                <dt class="text-[var(--text-muted)]">03 / VIRTUALIZATION</dt>
+                <dd class="mt-0.5 text-[var(--text-primary)]">EPC/EPF, SMMUv3, SR-IOV, Gunyah</dd>
+              </div>
+              <div>
+                <dt class="text-[var(--text-muted)]">04 / EMBEDDED &amp; BSP</dt>
+                <dd class="mt-0.5 text-[var(--accent-emerald)]">i.MX8MM, Jailhouse, OP-TEE</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
 
-      <!-- Telemetry KPI Strip -->
-      <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <!-- Subtle Metric Strip -->
+      <div class="mt-20 grid grid-cols-2 gap-6 border-y border-[var(--border-subtle)] py-7 lg:grid-cols-4">
         {PROFILE.telemetry.map((item) => (
-          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
-            <div class="font-mono text-[10px] font-semibold tracking-widest text-[var(--text-muted)]">
+          <div>
+            <div class="font-mono text-[10px] tracking-widest text-[var(--text-muted)]">
               {item.label}
             </div>
-            <div class="mt-1 text-xl font-extrabold text-[var(--text-primary)] sm:text-2xl">
+            <div class="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
               {item.value}
             </div>
-            <div class="mt-0.5 text-xs text-[var(--accent-cyan)]">{item.detail}</div>
+            <div class="mt-0.5 text-xs text-[var(--text-secondary)]">{item.detail}</div>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- About Me Section -->
-    <section id="about" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-6 sm:p-8">
-        <div class="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--accent-cyan)]">
-          About Me
+    <!-- 01 / Selected Work (Editorial Engineering Case Studies) -->
+    <SelectedWork client:load />
+
+    <!-- 02 / Interactive System Stack -->
+    <ArchitectureExplorer client:load />
+
+    <!-- 03 / Open-Source & Self-Hosted GitHub Projects -->
+    <GitHubProjects client:load />
+
+    <!-- 04 / About Me & Career Context -->
+    <section id="about" class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div class="mb-12 border-b border-[var(--border-subtle)] pb-6">
+        <div class="mb-2 font-mono text-xs tracking-widest text-[var(--accent-cyan)]">
+          04 / ABOUT &amp; JOURNEY
         </div>
-        <div class="grid gap-8 lg:grid-cols-12">
-          <div class="lg:col-span-7">
-            <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              From Pre-Silicon Virtual Platforms to 192+ Device AI Fabrics
-            </h2>
-            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-              I'm Sanjay Suthar, a Lead Systems Software Engineer based in Bangalore with 8+ years of
-              hands-on ownership across the full hardware-software boundary—starting with Linux/QNX
-              BSPs, U-Boot, Jailhouse hypervisors, and OP-TEE on NXP i.MX platforms, and progressing
-              into production system software, Hexagon/QuRT firmware, PCIe/RDMA scale-out, and
-              SR-IOV virtualization across Qualcomm Cloud AI100, AI200, and AI250 accelerators.
-            </p>
-            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Alongside low-level firmware and kernel bring-up, I build diagnostic automation,
-              neural network workload generators, and AI-assisted failure-triage tools to isolate
-              complex cross-layer hangs across RTL, firmware, and Linux drivers.
+        <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          How I{' '}
+          <span class="font-serif-editorial italic font-normal text-[var(--accent-emerald)]">
+            Work
+          </span>
+        </h2>
+      </div>
+
+      <div class="grid gap-14 lg:grid-cols-12">
+        <!-- Left: Human Narrative -->
+        <div class="space-y-5 lg:col-span-6">
+          <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+            I started in embedded Linux and real-time audio on NXP i.MX platforms—wrangling device
+            trees, static hypervisors, and boot times—before moving up to hyperscale AI inference
+            accelerators at Qualcomm.
+          </p>
+          <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+            My sweet spot is debugging across boundaries where nobody else wants to look: where a
+            Linux kernel driver meets a PCIe switch fabric, where an ARM host coordinates Hexagon
+            DSPs over shared memory, or where an elusive hang turns out to be an internal RTL or ATU
+            edge case.
+          </p>
+          <div class="border-l-2 border-[var(--accent-cyan)] pl-4">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-cyan)]">
+              Exploring Now
+            </div>
+            <p class="mt-1 text-sm text-[var(--text-secondary)]">
+              Applying AI-assisted failure triage, crash-dump correlation, and multi-agent
+              workflows to turn days of cross-layer hardware/firmware debugging into minutes.
             </p>
           </div>
+        </div>
 
-          <div class="grid gap-3 sm:grid-cols-2 lg:col-span-5">
-            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
-              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-cyan)]">
-                Current Focus
+        <!-- Right: Concise Career & Stack Index -->
+        <div class="space-y-8 lg:col-span-6">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                Career Timeline
+              </span>
+              <a
+                href={PROFILE.resumeUrl}
+                class="font-mono text-xs text-[var(--accent-cyan)] hover:underline"
+              >
+                Read Detailed Resume →
+              </a>
+            </div>
+            <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 py-4">
+                <div>
+                  <div class="font-display text-base font-bold text-[var(--text-primary)]">
+                    Qualcomm India Pvt. Ltd.
+                  </div>
+                  <div class="text-xs text-[var(--text-secondary)]">
+                    Lead Engineer, Senior • Cloud AI100, AI200 &amp; AI250
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-[var(--accent-emerald)]">2021 — Present</span>
               </div>
-              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
-                AI Accelerator Systems
-              </div>
-              <div class="mt-1 text-xs text-[var(--text-secondary)]">
-                NSP firmware, PCIe P2P, RDMA/RoCE KV-cache &amp; SR-IOV
+              <div class="flex flex-wrap items-baseline justify-between gap-2 py-4">
+                <div>
+                  <div class="font-display text-base font-bold text-[var(--text-primary)]">
+                    Picustech Software (NXP)
+                  </div>
+                  <div class="text-xs text-[var(--text-secondary)]">
+                    Embedded Software Engineer • i.MX8MM, Jailhouse &amp; BSP
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-muted)]">2018 — 2021</span>
               </div>
             </div>
-            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
-              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-emerald)]">
-                Open Source
-              </div>
-              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
-                Linux Kernel &amp; C Systems
-              </div>
-              <div class="mt-1 text-xs text-[var(--text-secondary)]">
-                Personal kernel labs &amp; systems tooling on GitHub
-              </div>
+          </div>
+
+          <!-- Restrained Stack Index -->
+          <div>
+            <div class="mb-3 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+              Core Domains
             </div>
-            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
-              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-amber)]">
-                Education
-              </div>
-              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
-                B.E. Electronics &amp; Comm.
-              </div>
-              <div class="mt-1 text-xs text-[var(--text-secondary)]">
-                GTU Surat • GPA {PROFILE.education.gpa}
-              </div>
+            <div class="space-y-2.5 text-xs">
+              {SKILL_DOMAINS.map((d) => (
+                <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <span class="w-48 shrink-0 font-mono text-[var(--text-primary)]">
+                    {d.title.split('&')[0].trim()}
+                  </span>
+                  <span class="text-[var(--text-secondary)]">
+                    {d.skills.slice(0, 5).join(' · ')}
+                  </span>
+                </div>
+              ))}
             </div>
-            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
-              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-cyan)]">
-                AI Engineering
-              </div>
-              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
-                Failure Triage &amp; Agents
-              </div>
-              <div class="mt-1 text-xs text-[var(--text-secondary)]">
-                Crash-dump correlation &amp; Claude/Codex debug automation
-              </div>
-            </div>
+          </div>
+
+          <div class="border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-secondary)]">
+            <span class="font-mono text-[var(--text-muted)]">EDUCATION:</span>{' '}
+            {PROFILE.education.degree} — {PROFILE.education.institution} ({PROFILE.education.gpa})
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Architecture Stack -->
-    <ArchitectureExplorer client:load />
-
-    <!-- Work Experience & Production Case Studies (Qualcomm & NXP) -->
-    <ExperienceTimeline client:load />
-
-    <!-- Personal & Open-Source GitHub Projects -->
-    <GitHubProjects client:load />
-
-    <!-- Skills & Certifications -->
-    <SkillsMatrix client:load />
-
-    <!-- Contact Section -->
-    <section id="contact" class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
-      <div class="rounded-3xl border border-[var(--border-glow)] bg-gradient-to-br from-[var(--bg-secondary)] to-[var(--bg-elevated)] p-6 sm:p-10">
-        <div class="grid gap-8 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-7">
-            <div class="font-mono text-xs uppercase tracking-widest text-[var(--accent-cyan)]">
-              Get In Touch
-            </div>
-            <h2 class="mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-              Let’s Build High-Performance Systems Together
+    <!-- 05 / Connect -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6">
+      <div class="border-t border-[var(--border-subtle)] pt-16">
+        <div class="mb-3 font-mono text-xs tracking-widest text-[var(--accent-cyan)]">
+          05 / CONNECT
+        </div>
+        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+              Let’s talk{' '}
+              <span class="font-serif-editorial italic font-normal text-[var(--accent-cyan)]">
+                systems.
+              </span>
             </h2>
-            <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-              Open to deep-tech collaborations and conversations across AI accelerator firmware,
-              PCIe/RDMA scale-out, Linux kernel/virtualization, and agentic engineering tooling.
+            <p class="mt-3 max-w-lg text-sm text-[var(--text-secondary)]">
+              Always glad to connect on AI accelerator architecture, PCIe/RDMA scale-out, kernel
+              virtualization, and agentic diagnostic tooling.
             </p>
           </div>
 
-          <div class="flex flex-col gap-3 md:col-span-5">
+          <div class="flex flex-wrap gap-6 font-mono text-xs">
             <a
               href={`mailto:${PROFILE.email}`}
-              class="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+              class="text-[var(--text-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition hover:text-[var(--accent-cyan)]"
             >
-              <span>{PROFILE.email}</span>
-              <span class="font-mono text-xs text-[var(--accent-cyan)]">EMAIL →</span>
+              {PROFILE.email}
             </a>
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+              class="text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition hover:text-[var(--accent-emerald)]"
             >
-              <span>LinkedIn Profile</span>
-              <span class="font-mono text-xs text-[var(--accent-emerald)]">CONNECT →</span>
+              LinkedIn ↗
             </a>
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+              class="text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition hover:text-[var(--accent-cyan)]"
             >
-              <span>github.com/{PROFILE.githubUsername}</span>
-              <span class="font-mono text-xs text-[var(--accent-amber)]">REPOS →</span>
+              GitHub ↗
             </a>
           </div>
         </div>
@@ -278,9 +272,10 @@ import { PROFILE } from '../data/profile';
     </section>
   </main>
 
-  <footer class="border-t border-[var(--border-subtle)] py-8 text-center font-mono text-xs text-[var(--text-muted)]">
-    <div class="mx-auto max-w-6xl px-4">
-      &copy; {new Date().getFullYear()} {PROFILE.name} • Hosted statically on GitHub Pages • Built with Astro + React + Tailwind
+  <footer class="border-t border-[var(--border-subtle)] py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 font-mono text-[11px] text-[var(--text-muted)] sm:px-6">
+      <span>&copy; {new Date().getFullYear()} {PROFILE.name}</span>
+      <span>Static Astro + React Islands • Hosted on GitHub Pages</span>
     </div>
   </footer>
 </Layout>

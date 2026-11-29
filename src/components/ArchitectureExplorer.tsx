@@ -226,19 +226,21 @@ export default function ArchitectureExplorer() {
   const accentStyle = ACCENT_STYLES[activeNode.accent];
 
   return (
-    <section id="architecture" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="architecture" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mb-10 flex flex-col gap-5 border-b border-[var(--border-subtle)] pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent-cyan)]">
-            <Layers className="h-3.5 w-3.5" />
-            <span>Interactive System Architecture</span>
+          <div className="mb-2 font-mono text-xs tracking-widest text-[var(--accent-cyan)]">
+            02 / INTERACTIVE SYSTEM EXPLORER
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            Inside the AI Accelerator Stack
+          <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            How the Layers{' '}
+            <span className="font-serif-editorial italic font-normal text-[var(--accent-emerald)]">
+              Connect
+            </span>
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Switch architecture views and click any layer below to inspect the exact subsystems,
-            protocols, and firmware/driver ownership.
+          <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+            Inspect any layer across the host runtime, kernel endpoint, shared-memory IPC, and
+            scale-out fabric.
           </p>
         </div>
 

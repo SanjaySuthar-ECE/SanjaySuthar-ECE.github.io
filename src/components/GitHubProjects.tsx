@@ -86,27 +86,30 @@ export default function GitHubProjects() {
   }, [repos, selectedLang]);
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="projects" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mb-10 flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent-cyan)]">
-            <FolderGit2 className="h-3.5 w-3.5" />
-            <span>Personal & Open-Source Repositories</span>
+          <div className="mb-2 font-mono text-xs tracking-widest text-[var(--accent-cyan)]">
+            03 / OPEN SOURCE &amp; SELF-HOSTED
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            GitHub & Self-Hosted Projects
+          <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Public{' '}
+            <span className="font-serif-editorial italic font-normal text-[var(--accent-cyan)]">
+              GitHub
+            </span>{' '}
+            Repositories
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
-            Public personal repositories synced from{' '}
+          <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+            Personal experiments, kernel labs, and open-source code under{' '}
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-[var(--accent-cyan)] hover:underline"
             >
-              github.com/{PROFILE.githubUsername}
+              @{PROFILE.githubUsername}
             </a>
-            —completely separate from proprietary company work.
+            —kept cleanly separate from company engineering work.
           </p>
         </div>
 
