@@ -5,3 +5,6 @@ dist/
 .env.*
 .DS_Store
 resume/
+GEMINI.md
+HOW_IT_WAS_BUILT.md
+.agents/
