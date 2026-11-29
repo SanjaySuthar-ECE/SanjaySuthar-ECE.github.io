@@ -94,12 +94,10 @@ export default function GitHubProjects() {
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Public{' '}
-            <span className="font-serif-editorial italic font-normal text-[var(--accent-cyan)]">
-              GitHub
-            </span>{' '}
+            <span className="text-[var(--accent-cyan)]">GitHub</span>{' '}
             Repositories
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 max-w-xl text-base text-[var(--text-secondary)]">
             Personal code, Linux kernel labs, and open-source tools on{' '}
             <a
               href={PROFILE.githubUrl}
@@ -138,7 +136,7 @@ export default function GitHubProjects() {
               key={lang}
               type="button"
               onClick={() => setSelectedLang(lang)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
                 active
                   ? 'border-[var(--border-glow)] bg-[var(--accent-cyan)]/15 text-[var(--accent-cyan)]'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-glow)] hover:text-[var(--text-primary)]'
@@ -158,7 +156,7 @@ export default function GitHubProjects() {
             href={repo.html_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-5 transition hover:-translate-y-1 hover:border-[var(--border-glow)] hover:shadow-xl"
+            className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-6 transition hover:-translate-y-1 hover:border-[var(--border-glow)] hover:shadow-xl"
           >
             <div>
               <div className="mb-3 flex items-center justify-between gap-2">
@@ -179,18 +177,18 @@ export default function GitHubProjects() {
                 {repo.name}
               </h3>
 
-              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {repo.description}
               </p>
 
               {repo.highlights.length > 0 && (
-                <ul className="mt-4 space-y-1.5">
+                <ul className="mt-4 space-y-2">
                   {repo.highlights.map((h) => (
                     <li
                       key={h}
-                      className="flex items-start gap-2 text-xs text-[var(--text-secondary)]"
+                      className="flex items-start gap-2 text-sm text-[var(--text-secondary)]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-emerald)]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-emerald)]" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -203,7 +201,7 @@ export default function GitHubProjects() {
                 {repo.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]"
+                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
                   >
                     {tag}
                   </span>

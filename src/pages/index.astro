@@ -23,18 +23,14 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
             <span class="text-[var(--text-secondary)]">8+ YEARS</span>
           </div>
 
-          <h1 class="text-4xl font-bold leading-[1.06] tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
+          <h1 class="text-4xl font-bold leading-[1.08] tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-6xl">
             I engineer the software layer where{' '}
-            <span class="font-serif-editorial italic font-normal text-[var(--accent-cyan)]">
-              silicon
-            </span>{' '}
-            meets{' '}
-            <span class="font-serif-editorial italic font-normal text-[var(--accent-emerald)]">
-              scale.
+            <span class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+              silicon meets scale.
             </span>
           </h1>
 
-          <p class="mt-7 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          <p class="mt-7 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)]">
             From early chip simulators in QEMU to 192-device AI accelerator clusters, Linux kernel
             drivers, and VM isolation—I build the low-level firmware and system software that make
             AI hardware run reliably at scale.
@@ -43,21 +39,21 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
           <div class="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#work"
-              class="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--bg-primary)] transition hover:opacity-90"
+              class="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-3 text-sm font-bold text-[var(--bg-primary)] transition hover:opacity-90"
             >
               Selected Work ↓
             </a>
             <button
               type="button"
               onclick="window.dispatchEvent(new CustomEvent('open-systems-console'))"
-              class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-5 py-3 font-mono text-xs text-[var(--text-secondary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+              class="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-5 py-3 font-mono text-sm text-[var(--text-secondary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
             >
               <span>$ open_shell</span>
-              <kbd class="text-[10px] text-[var(--text-muted)]">⌘K</kbd>
+              <kbd className="text-xs text-[var(--text-muted)]">⌘K</kbd>
             </button>
             <a
               href={PROFILE.resumeUrl}
-              class="font-mono text-xs text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition hover:text-[var(--accent-cyan)]"
+              class="font-mono text-sm text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition hover:text-[var(--accent-cyan)]"
             >
               Full Resume →
             </a>
@@ -67,24 +63,24 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
         <!-- Minimal Editorial Index Card -->
         <div class="lg:col-span-4">
           <div class="border-l border-[var(--border-subtle)] pl-6">
-            <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">
               Focus Areas
             </div>
-            <dl class="mt-4 space-y-4 font-mono text-xs">
+            <dl class="mt-4 space-y-4 font-mono text-sm">
               <div>
-                <dt class="text-[var(--text-muted)]">01 / ACCELERATORS</dt>
+                <dt class="text-xs text-[var(--text-muted)]">01 / ACCELERATORS</dt>
                 <dd class="mt-0.5 text-[var(--text-primary)]">Cloud AI100, AI200, AI250</dd>
               </div>
               <div>
-                <dt class="text-[var(--text-muted)]">02 / INTERCONNECTS</dt>
+                <dt class="text-xs text-[var(--text-muted)]">02 / INTERCONNECTS</dt>
                 <dd class="mt-0.5 text-[var(--accent-cyan)]">192+ PCIe P2P &amp; RDMA/RoCE</dd>
               </div>
               <div>
-                <dt class="text-[var(--text-muted)]">03 / VIRTUALIZATION</dt>
+                <dt class="text-xs text-[var(--text-muted)]">03 / VIRTUALIZATION</dt>
                 <dd class="mt-0.5 text-[var(--text-primary)]">EPC/EPF, SMMUv3, SR-IOV, Gunyah</dd>
               </div>
               <div>
-                <dt class="text-[var(--text-muted)]">04 / EMBEDDED &amp; BSP</dt>
+                <dt class="text-xs text-[var(--text-muted)]">04 / EMBEDDED &amp; BSP</dt>
                 <dd class="mt-0.5 text-[var(--accent-emerald)]">i.MX8MM, Jailhouse, OP-TEE</dd>
               </div>
             </dl>
@@ -96,13 +92,13 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
       <div class="mt-20 grid grid-cols-2 gap-6 border-y border-[var(--border-subtle)] py-7 lg:grid-cols-4">
         {PROFILE.telemetry.map((item) => (
           <div>
-            <div class="font-mono text-[10px] tracking-widest text-[var(--text-muted)]">
+            <div class="font-mono text-xs tracking-widest text-[var(--text-muted)]">
               {item.label}
             </div>
-            <div class="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
+            <div class="mt-1 font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
               {item.value}
             </div>
-            <div class="mt-0.5 text-xs text-[var(--text-secondary)]">{item.detail}</div>
+            <div class="mt-1 text-sm text-[var(--text-secondary)]">{item.detail}</div>
           </div>
         ))}
       </div>
@@ -125,30 +121,28 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
         </div>
         <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           How I{' '}
-          <span class="font-serif-editorial italic font-normal text-[var(--accent-emerald)]">
-            Work
-          </span>
+          <span class="text-[var(--accent-emerald)]">Work</span>
         </h2>
       </div>
 
       <div class="grid gap-14 lg:grid-cols-12">
         <!-- Left: Human Narrative -->
         <div class="space-y-5 lg:col-span-6">
-          <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          <p class="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
             I started in embedded Linux and real-time audio on NXP i.MX boards—tuning bootloaders,
             static hypervisors, and device drivers—before moving into large-scale AI accelerator
             systems at Qualcomm.
           </p>
-          <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          <p class="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
             What I enjoy most is debugging across system layers: tracing how a Linux kernel driver
             talks to a PCIe switch, how an ARM core coordinates DSP workers over shared memory, or
             tracking a system hang down to a hardware register or RTL bug.
           </p>
           <div class="border-l-2 border-[var(--accent-cyan)] pl-4">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-cyan)]">
+            <div class="font-mono text-xs uppercase tracking-wider text-[var(--accent-cyan)]">
               Exploring Now
             </div>
-            <p class="mt-1 text-sm text-[var(--text-secondary)]">
+            <p class="mt-1.5 text-base leading-relaxed text-[var(--text-secondary)]">
               Building AI-assisted failure-triage tools and multi-agent workflows that read crash
               dumps, logs, and telemetry to pinpoint hardware and firmware bugs much faster.
             </p>
@@ -164,7 +158,7 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
               </span>
               <a
                 href={PROFILE.resumeUrl}
-                class="font-mono text-xs text-[var(--accent-cyan)] hover:underline"
+                class="font-mono text-sm text-[var(--accent-cyan)] hover:underline"
               >
                 Read Detailed Resume →
               </a>
@@ -172,25 +166,25 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
             <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
               <div class="flex flex-wrap items-baseline justify-between gap-2 py-4">
                 <div>
-                  <div class="font-display text-base font-bold text-[var(--text-primary)]">
+                  <div class="font-display text-lg font-bold text-[var(--text-primary)]">
                     Qualcomm India Pvt. Ltd.
                   </div>
-                  <div class="text-xs text-[var(--text-secondary)]">
+                  <div class="text-sm text-[var(--text-secondary)]">
                     Lead Engineer, Senior • Cloud AI100, AI200 &amp; AI250
                   </div>
                 </div>
-                <span class="font-mono text-xs text-[var(--accent-emerald)]">2021 — Present</span>
+                <span class="font-mono text-sm text-[var(--accent-emerald)]">2021 — Present</span>
               </div>
               <div class="flex flex-wrap items-baseline justify-between gap-2 py-4">
                 <div>
-                  <div class="font-display text-base font-bold text-[var(--text-primary)]">
+                  <div class="font-display text-lg font-bold text-[var(--text-primary)]">
                     Picustech Software (NXP)
                   </div>
-                  <div class="text-xs text-[var(--text-secondary)]">
+                  <div class="text-sm text-[var(--text-secondary)]">
                     Embedded Software Engineer • i.MX8MM, Jailhouse &amp; BSP
                   </div>
                 </div>
-                <span class="font-mono text-xs text-[var(--text-muted)]">2018 — 2021</span>
+                <span class="font-mono text-sm text-[var(--text-muted)]">2018 — 2021</span>
               </div>
             </div>
           </div>
@@ -200,10 +194,10 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
             <div class="mb-3 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
               Core Domains
             </div>
-            <div class="space-y-2.5 text-xs">
+            <div class="space-y-3 text-sm">
               {SKILL_DOMAINS.map((d) => (
                 <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                  <span class="w-48 shrink-0 font-mono text-[var(--text-primary)]">
+                  <span class="w-52 shrink-0 font-mono text-[var(--text-primary)]">
                     {d.title.split('&')[0].trim()}
                   </span>
                   <span class="text-[var(--text-secondary)]">
@@ -214,7 +208,7 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
             </div>
           </div>
 
-          <div class="border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-secondary)]">
+          <div class="border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-secondary)]">
             <span class="font-mono text-[var(--text-muted)]">EDUCATION:</span>{' '}
             {PROFILE.education.degree} — {PROFILE.education.institution} ({PROFILE.education.gpa})
           </div>
@@ -232,17 +226,15 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
           <div>
             <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
               Let’s talk{' '}
-              <span class="font-serif-editorial italic font-normal text-[var(--accent-cyan)]">
-                systems.
-              </span>
+              <span class="text-[var(--accent-cyan)]">systems.</span>
             </h2>
-            <p class="mt-3 max-w-lg text-sm text-[var(--text-secondary)]">
+            <p class="mt-3 max-w-lg text-base text-[var(--text-secondary)]">
               Always glad to connect on AI accelerator architecture, PCIe/RDMA scale-out, kernel
               virtualization, and agentic diagnostic tooling.
             </p>
           </div>
 
-          <div class="flex flex-wrap gap-6 font-mono text-xs">
+          <div class="flex flex-wrap gap-6 font-mono text-sm">
             <a
               href={`mailto:${PROFILE.email}`}
               class="text-[var(--text-primary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition hover:text-[var(--accent-cyan)]"

@@ -234,11 +234,9 @@ export default function ArchitectureExplorer() {
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Explore the System{' '}
-            <span className="font-serif-editorial italic font-normal text-[var(--accent-emerald)]">
-              Stack
-            </span>
+            <span className="text-[var(--accent-emerald)]">Stack</span>
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 max-w-xl text-base text-[var(--text-secondary)]">
             Pick a view and click any block below to see how the hardware, firmware, and Linux
             kernel layers fit together.
           </p>
@@ -252,15 +250,15 @@ export default function ArchitectureExplorer() {
                 key={m.id}
                 type="button"
                 onClick={() => handleModeChange(m.id)}
-                className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
                   active
                     ? 'border-[var(--border-glow)] bg-[var(--accent-cyan)]/15 text-[var(--accent-cyan)] shadow-sm'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-glow)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {m.id === 'datapath' && <Cpu className="h-3.5 w-3.5" />}
-                {m.id === 'scaleout' && <Network className="h-3.5 w-3.5" />}
-                {m.id === 'virtualization' && <ShieldCheck className="h-3.5 w-3.5" />}
+                {m.id === 'datapath' && <Cpu className="h-4 w-4" />}
+                {m.id === 'scaleout' && <Network className="h-4 w-4" />}
+                {m.id === 'virtualization' && <ShieldCheck className="h-4 w-4" />}
                 {m.label}
               </button>
             );
@@ -270,7 +268,7 @@ export default function ArchitectureExplorer() {
 
       <div className="grid gap-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-5 backdrop-blur-sm lg:grid-cols-12 lg:p-6">
         <div className="flex flex-col justify-between lg:col-span-5">
-          <div className="mb-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3 py-2 font-mono text-[11px] text-[var(--text-muted)]">
+          <div className="mb-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 px-3.5 py-2.5 font-mono text-xs text-[var(--text-muted)]">
             <span className="text-[var(--accent-emerald)]">ARCHITECTURE:</span> {currentMode.tagline}
           </div>
 
@@ -290,17 +288,17 @@ export default function ArchitectureExplorer() {
                     }`}
                   >
                     <div className="mb-1 flex items-center justify-between">
-                      <span className={`font-mono text-[10px] font-bold tracking-wider ${style.text}`}>
+                      <span className={`font-mono text-xs font-bold tracking-wider ${style.text}`}>
                         {node.layer}
                       </span>
                       {isSelected && (
-                        <span className="flex items-center gap-1 font-mono text-[10px] text-[var(--accent-emerald)]">
-                          <Zap className="h-3 w-3" /> ACTIVE
+                        <span className="flex items-center gap-1 font-mono text-xs text-[var(--accent-emerald)]">
+                          <Zap className="h-3.5 w-3.5" /> ACTIVE
                         </span>
                       )}
                     </div>
-                    <div className="text-sm font-bold text-[var(--text-primary)]">{node.label}</div>
-                    <div className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
+                    <div className="text-base font-bold text-[var(--text-primary)]">{node.label}</div>
+                    <div className="mt-1 font-mono text-xs text-[var(--text-muted)]">
                       {node.sublabel}
                     </div>
                   </button>
@@ -320,28 +318,28 @@ export default function ArchitectureExplorer() {
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span
-                className={`rounded-md border px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider ${accentStyle.pill}`}
+                className={`rounded-md border px-2.5 py-1 font-mono text-xs font-bold tracking-wider ${accentStyle.pill}`}
               >
                 {activeNode.layer}
               </span>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-xs text-[var(--text-muted)]">
                 NODE_ID: {activeNode.id.toUpperCase()}
               </span>
             </div>
 
-            <h3 className="text-xl font-bold text-[var(--text-primary)]">{activeNode.label}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <h3 className="text-2xl font-bold text-[var(--text-primary)]">{activeNode.label}</h3>
+            <p className="mt-2.5 text-base leading-relaxed text-[var(--text-secondary)]">
               {activeNode.overview}
             </p>
 
-            <div className="mt-5 space-y-3">
+            <div className="mt-6 space-y-3">
               <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Engineering Ownership & Deliverables
               </div>
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {activeNode.highlights.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-emerald)]" />
+                  <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-emerald)]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -350,7 +348,7 @@ export default function ArchitectureExplorer() {
           </div>
 
           <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-            <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="mb-2 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
               Key Protocols & Subsystems
             </div>
             <div className="flex flex-wrap gap-2">

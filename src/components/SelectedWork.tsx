@@ -22,12 +22,10 @@ export default function SelectedWork() {
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Production Systems &amp;{' '}
-            <span className="font-serif-editorial italic font-normal text-[var(--accent-cyan)]">
-              Architecture
-            </span>
+            <span className="text-[var(--accent-cyan)]">Architecture</span>
           </h2>
         </div>
-        <p className="max-w-md text-sm text-[var(--text-secondary)]">
+        <p className="max-w-md text-base text-[var(--text-secondary)]">
           Selected projects from Qualcomm Cloud AI and NXP i.MX—written clearly around the problem,
           what I built, and the result.
         </p>
@@ -57,12 +55,12 @@ export default function SelectedWork() {
               <h3 className="text-xl font-bold tracking-tight text-[var(--text-primary)] transition group-hover:text-[var(--accent-cyan)] sm:text-2xl">
                 {study.title}
               </h3>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{study.subtitle}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <p className="mt-2 text-base text-[var(--text-secondary)]">{study.subtitle}</p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
                 {study.stack.slice(0, 4).map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono text-[11px] text-[var(--text-muted)]"
+                    className="font-mono text-xs text-[var(--text-muted)]"
                   >
                     #{tech.toLowerCase().replace(/\s+/g, '-')}
                   </span>
@@ -82,12 +80,12 @@ export default function SelectedWork() {
 
             {/* Metric + Action */}
             <div className="flex items-center justify-between gap-3 md:col-span-2 md:flex-col md:items-end md:text-right">
-              <span className="font-mono text-xs font-semibold text-[var(--accent-emerald)]">
+              <span className="font-mono text-sm font-semibold text-[var(--accent-emerald)]">
                 {study.impactMetric}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-secondary)] transition group-hover:text-[var(--accent-cyan)]">
+              <span className="inline-flex items-center gap-1 font-mono text-sm text-[var(--text-secondary)] transition group-hover:text-[var(--accent-cyan)]">
                 Read More
-                <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </div>
           </button>
@@ -135,26 +133,26 @@ export default function SelectedWork() {
             {/* Problem -> What I Built -> Result */}
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-amber)]">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-amber)]">
                   The Problem
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {selected.problem}
                 </p>
               </div>
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
                   What I Built
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {selected.decision}
                 </p>
               </div>
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
-                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-emerald)]">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-emerald)]">
                   The Result
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {selected.outcome}
                 </p>
               </div>
@@ -164,13 +162,13 @@ export default function SelectedWork() {
               <div className="mb-3 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
                 Key Technical Details
               </div>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {selected.architecture.map((point, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
+                    className="flex items-start gap-2.5 text-base text-[var(--text-secondary)]"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-emerald)]" />
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-emerald)]" />
                     <span>{point}</span>
                   </li>
                 ))}
