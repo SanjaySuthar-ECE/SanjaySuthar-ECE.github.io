@@ -28,8 +28,8 @@ export default function SelectedWork() {
           </h2>
         </div>
         <p className="max-w-md text-sm text-[var(--text-secondary)]">
-          Selected engineering monographs from Qualcomm Cloud AI and NXP i.MX platforms—framed
-          around the problem, the architectural trade-off, and the outcome.
+          Selected projects from Qualcomm Cloud AI and NXP i.MX—written clearly around the problem,
+          what I built, and the result.
         </p>
       </div>
 
@@ -86,7 +86,7 @@ export default function SelectedWork() {
                 {study.impactMetric}
               </span>
               <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-secondary)] transition group-hover:text-[var(--accent-cyan)]">
-                Read Study
+                Read More
                 <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </div>
@@ -132,11 +132,11 @@ export default function SelectedWork() {
               />
             </div>
 
-            {/* Problem -> Decision -> Outcome */}
+            {/* Problem -> What I Built -> Result */}
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-amber)]">
-                  The Constraint
+                  The Problem
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {selected.problem}
@@ -144,7 +144,7 @@ export default function SelectedWork() {
               </div>
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
-                  Architectural Decision
+                  What I Built
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {selected.decision}
@@ -152,7 +152,7 @@ export default function SelectedWork() {
               </div>
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4">
                 <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-emerald)]">
-                  Outcome
+                  The Result
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {selected.outcome}
@@ -162,7 +162,7 @@ export default function SelectedWork() {
 
             <div className="mt-6">
               <div className="mb-3 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                Key Subsystems Built
+                Key Technical Details
               </div>
               <ul className="space-y-2">
                 {selected.architecture.map((point, idx) => (

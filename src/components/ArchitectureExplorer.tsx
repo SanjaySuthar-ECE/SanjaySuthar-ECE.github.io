@@ -233,14 +233,14 @@ export default function ArchitectureExplorer() {
             02 / INTERACTIVE SYSTEM EXPLORER
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            How the Layers{' '}
+            Explore the System{' '}
             <span className="font-serif-editorial italic font-normal text-[var(--accent-emerald)]">
-              Connect
+              Stack
             </span>
           </h2>
           <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-            Inspect any layer across the host runtime, kernel endpoint, shared-memory IPC, and
-            scale-out fabric.
+            Pick a view and click any block below to see how the hardware, firmware, and Linux
+            kernel layers fit together.
           </p>
         </div>
 

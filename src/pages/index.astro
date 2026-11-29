@@ -35,9 +35,9 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
           </h1>
 
           <p class="mt-7 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            From pre-silicon QEMU device models to 192-accelerator PCIe fabrics, RDMA/RoCE
-            KV-cache transfer, and SR-IOV virtualization—I build the firmware, Linux kernel stacks,
-            and diagnostic systems that power AI compute.
+            From early chip simulators in QEMU to 192-device AI accelerator clusters, Linux kernel
+            drivers, and VM isolation—I build the low-level firmware and system software that make
+            AI hardware run reliably at scale.
           </p>
 
           <div class="mt-10 flex flex-wrap items-center gap-4">
@@ -135,23 +135,22 @@ import { PROFILE, SKILL_DOMAINS } from '../data/profile';
         <!-- Left: Human Narrative -->
         <div class="space-y-5 lg:col-span-6">
           <p class="text-base leading-relaxed text-[var(--text-secondary)]">
-            I started in embedded Linux and real-time audio on NXP i.MX platforms—wrangling device
-            trees, static hypervisors, and boot times—before moving up to hyperscale AI inference
-            accelerators at Qualcomm.
+            I started in embedded Linux and real-time audio on NXP i.MX boards—tuning bootloaders,
+            static hypervisors, and device drivers—before moving into large-scale AI accelerator
+            systems at Qualcomm.
           </p>
           <p class="text-base leading-relaxed text-[var(--text-secondary)]">
-            My sweet spot is debugging across boundaries where nobody else wants to look: where a
-            Linux kernel driver meets a PCIe switch fabric, where an ARM host coordinates Hexagon
-            DSPs over shared memory, or where an elusive hang turns out to be an internal RTL or ATU
-            edge case.
+            What I enjoy most is debugging across system layers: tracing how a Linux kernel driver
+            talks to a PCIe switch, how an ARM core coordinates DSP workers over shared memory, or
+            tracking a system hang down to a hardware register or RTL bug.
           </p>
           <div class="border-l-2 border-[var(--accent-cyan)] pl-4">
             <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-cyan)]">
               Exploring Now
             </div>
             <p class="mt-1 text-sm text-[var(--text-secondary)]">
-              Applying AI-assisted failure triage, crash-dump correlation, and multi-agent
-              workflows to turn days of cross-layer hardware/firmware debugging into minutes.
+              Building AI-assisted failure-triage tools and multi-agent workflows that read crash
+              dumps, logs, and telemetry to pinpoint hardware and firmware bugs much faster.
             </p>
           </div>
         </div>

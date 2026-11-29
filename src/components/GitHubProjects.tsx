@@ -100,7 +100,7 @@ export default function GitHubProjects() {
             Repositories
           </h2>
           <p className="mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-            Personal experiments, kernel labs, and open-source code under{' '}
+            Personal code, Linux kernel labs, and open-source tools on{' '}
             <a
               href={PROFILE.githubUrl}
               target="_blank"
@@ -109,7 +109,7 @@ export default function GitHubProjects() {
             >
               @{PROFILE.githubUsername}
             </a>
-            —kept cleanly separate from company engineering work.
+            —kept separate from company work.
           </p>
         </div>
 

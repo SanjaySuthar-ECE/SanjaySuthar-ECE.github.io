@@ -38,15 +38,15 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     slug: 'tensor-sliced-192-scale-out',
     company: 'Qualcomm',
     title: 'Multi-Device AI Inference & RDMA KV-Cache Scale-Out',
-    subtitle: 'PCIe switch fabrics across 192+ accelerators + NIC-agnostic RDMA/RoCE',
+    subtitle: 'Connecting 192+ AI accelerators over PCIe switches and RDMA/RoCE',
     category: 'Scale-Out & Interconnects',
     impactMetric: '192+ Accelerators',
     problem:
-      'Billion-parameter models exceed single-card memory and compute envelopes, and host-mediated transfers introduce prohibitive tail latency across disaggregated inference stages.',
+      'Large AI models do not fit on a single accelerator card, and sending every transfer through the host CPU slows down multi-card inference.',
     decision:
-      'I engineered model-agnostic tensor-sliced firmware across PCIe switch fabrics with an NCCL-like collective library, paired with NIC-agnostic RDMA/RoCE GPU-Direct-Async-style transfers so accelerators move KV-caches with minimal host involvement.',
+      'I built firmware that slices models across 192+ PCIe-connected accelerators using an NCCL-style collective library, and added NIC-agnostic RDMA/RoCE transfers so accelerators move KV-cache data directly between inference stages.',
     outcome:
-      'Scaled coordinated JIT execution to 192+ accelerators and isolated subtle hardware bugs in internal IP RTL and PCIe ATU under stress and error-injection workloads.',
+      'Scaled coordinated inference across 192+ accelerators and caught real hardware bugs in internal IP RTL and PCIe address translation (ATU) during stress testing.',
     architecture: [
       'Topology-aware PCIe P2P & DMA-bridge programming using semaphore and doorbell sync',
       'NCCL-like collective communication library for JIT multi-device execution',
@@ -62,15 +62,15 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     slug: 'ai200-virtualization-trust',
     company: 'Qualcomm',
     title: 'AI200 PCIe Endpoint, SMMUv3 & Gunyah Virtualization',
-    subtitle: 'SR-IOV multi-VM isolation, authenticated boot & confidential execution',
+    subtitle: 'Multi-VM isolation with SR-IOV, SMMUv3, and secure boot on AI200',
     category: 'Virtualization & Security',
     impactMetric: 'PVM / SVM Isolation',
     problem:
-      'Cloud inference requires strict tenant isolation, safe DMA boundaries, and model-weight confidentiality without sacrificing bare-metal accelerator throughput.',
+      'Cloud servers need multiple virtual machines to share AI accelerator hardware safely—with strict memory isolation and encrypted model weights.',
     decision:
-      'I brought up the Linux PCIe EPC/EPF endpoint stack and SMMUv3 IOVA memory driver, enabled SR-IOV PF/VF lending with VFLR recovery under Gunyah, and integrated ARM Root-of-Trust boot with MPU-protected weight decryption.',
+      'I brought up the Linux PCIe endpoint drivers (EPC/EPF) and SMMUv3 memory protection, set up SR-IOV PF/VF sharing under the Gunyah hypervisor, and added ARM Root-of-Trust boot with MPU-protected weight decryption.',
     outcome:
-      'Delivered end-to-end isolated inference in Secondary VMs via VirtIO and encrypted weight/output execution backed by SPI-NOR, MTD, EDAC, and RAS kernel drivers.',
+      'Enabled isolated AI inference inside Secondary VMs over VirtIO, with authenticated firmware boot and encrypted model execution backed by Linux kernel drivers.',
     architecture: [
       'Linux PCIe EPC/EPF bring-up, BAR/resource config & SMMUv3 IOVA/DMA mappings',
       'SR-IOV PF (Primary VM) to VF (Secondary VM) dynamic device/IRQ lending & VFLR recovery',
@@ -86,15 +86,15 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     slug: 'nsp-firmware-ipc-triage',
     company: 'Qualcomm',
     title: 'Hexagon/QuRT Firmware, Concurrent IPC & AI Triage',
-    subtitle: 'From pre-silicon QEMU device models to automated cross-layer root-cause',
+    subtitle: 'Hexagon/QuRT RTOS firmware, shared-memory IPC, QEMU simulation & AI triage',
     category: 'Firmware & Bring-Up',
     impactMetric: 'AI100 / 200 / 250',
     problem:
-      'Serialized peer-to-peer dispatch starved DSP workers at scale, while cross-layer silicon hangs across RTL, firmware, and kernel required days of manual log correlation.',
+      'Serial worker communication slowed down DSP execution, and tracking down hangs across hardware, firmware, and Linux drivers took heavy manual debugging.',
     decision:
-      'I built a shared-memory ARM–DSP IPC protocol with synchronized work descriptors, modeled AI100/NIC PCIe endpoints in QEMU pre-silicon, and built crash-dump + AI-assisted triage tools using Claude/Codex.',
+      'I designed a shared-memory ARM–DSP messaging protocol so all DSP workers read tasks concurrently, modeled AI100 and NIC PCIe cards in QEMU before silicon arrived, and built AI-assisted crash-dump triage tools.',
     outcome:
-      'Eliminated serialized metadata bottlenecks across DSP workers, validated host control paths before silicon arrival, and automated failure classification across driver, firmware, and hardware.',
+      'Removed IPC bottlenecks across DSP workers, verified host-to-device control before real hardware existed, and sped up root-cause analysis using automated log and crash-dump classification.',
     architecture: [
       'Hexagon/QuRT root & user-process firmware: IRQ, MMAP/TLB, DDR ECC page retirement, watchdogs',
       'Compiler-driven DMA data paths & runtime control interfaces for model load/activation/cleanup',
@@ -108,15 +108,15 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     slug: 'nxp-imx8mm-immersiv3d-bsp',
     company: 'Picustech / NXP',
     title: 'i.MX8MM Real-Time Audio, Jailhouse & Fast-Boot BSP',
-    subtitle: 'RTOS + Linux hypervisor coexistence, OP-TEE security & multimedia drivers',
+    subtitle: 'Real-time 3D audio, Linux + RTOS coexistence, and faster boot on NXP i.MX8MM',
     category: 'Embedded & AI Tooling',
     impactMetric: '~30% Faster Boot',
     problem:
-      'Smart audio hardware needed deterministic low-latency Dolby/DTS/Fraunhofer processing alongside a full Linux stack—without adding an external DSP chip.',
+      'Smart audio hardware needed low-latency Dolby/DTS/Fraunhofer processing alongside a full Linux system—without adding an extra external DSP chip.',
     decision:
-      'I integrated the Jailhouse static hypervisor so Cortex-M4 (RTOS) and Cortex-A72 (Linux) coexist cleanly, built a virtual Linux sound driver, and tuned U-Boot, device trees, Yocto, and OP-TEE.',
+      'I integrated the Jailhouse static hypervisor so Cortex-M4 (RTOS) and Cortex-A72 (Linux) share the same chip cleanly, wrote a virtual Linux sound driver, and tuned U-Boot, Yocto, and OP-TEE security.',
     outcome:
-      'Cut platform boot time by ~30%, shipped Immersiv3D audio on LK kernel alongside V4L2/ALSA MIPI-CSI/DSI drivers, and enabled secure-world Linux ↔ OP-TEE execution.',
+      'Cut platform boot time by ~30%, shipped Immersiv3D audio with V4L2/ALSA camera and display drivers, and enabled secure-world Linux ↔ OP-TEE communication.',
     architecture: [
       'Immersiv3D audio framework (Dolby, DTS, Fraunhofer) on LK kernel + virtual ALSA bridge',
       'Jailhouse static hypervisor partitioning Cortex-M4 RTOS and Cortex-A72 Linux',
