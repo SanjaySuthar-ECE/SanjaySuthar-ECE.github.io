@@ -1,0 +1,207 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import CommandConsoleModal from '../components/CommandConsoleModal';
+import ArchitectureExplorer from '../components/ArchitectureExplorer';
+import ProjectShowcase from '../components/ProjectShowcase';
+import ExperienceTimeline from '../components/ExperienceTimeline';
+import SkillsMatrix from '../components/SkillsMatrix';
+import { PROFILE } from '../data/profile';
+---
+
+<Layout>
+  <Navbar client:load />
+  <CommandConsoleModal client:load />
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <!-- Left: Headline & Summary -->
+        <div class="lg:col-span-7">
+          <div
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-glow)] bg-[var(--accent-cyan)]/10 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[var(--accent-cyan)]"
+          >
+            <span class="h-2 w-2 rounded-full bg-[var(--accent-emerald)] animate-pulse"></span>
+            LEAD SYSTEMS SOFTWARE ENGINEER • BANGALORE, INDIA
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+            Architecting{' '}
+            <span class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-300 bg-clip-text text-transparent">
+              AI Accelerators
+            </span>{' '}
+            from Silicon to Scale-Out.
+          </h1>
+
+          <p class="mt-4 font-mono text-xs font-medium tracking-wide text-[var(--accent-emerald)] sm:text-sm">
+            {PROFILE.subtitle}
+          </p>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            {PROFILE.summary}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#architecture"
+              class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-cyan)] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:opacity-90"
+            >
+              Explore System Stack
+            </a>
+            <button
+              type="button"
+              onclick="window.dispatchEvent(new CustomEvent('open-systems-console'))"
+              class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-glow)] bg-[var(--bg-secondary)] px-4 py-3 font-mono text-xs font-semibold text-[var(--accent-cyan)] transition hover:bg-[var(--bg-elevated)]"
+            >
+              <span>$ open_console</span>
+              <kbd class="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                ⌘K
+              </kbd>
+            </button>
+            <a
+              href={PROFILE.resumeUrl}
+              class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)]"
+            >
+              View Resume
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Silicon Telemetry Card -->
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-[var(--border-glow)] bg-[var(--bg-secondary)]/90 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              <span class="font-mono text-[10px] text-[var(--text-muted)]">
+                accel_telemetry.sys
+              </span>
+            </div>
+
+            <div class="space-y-3 p-5 font-mono text-xs">
+              <div class="text-[var(--accent-emerald)]">$ cat /proc/sanjay/capabilities</div>
+              <div class="space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/75 p-3.5 text-[11px] leading-relaxed">
+                <div>
+                  <span class="text-[var(--text-muted)]">SILICON_GEN:</span>{' '}
+                  <span class="text-[var(--text-primary)]">Cloud AI100, AI200, AI250</span>
+                </div>
+                <div>
+                  <span class="text-[var(--text-muted)]">SCALE_FABRIC:</span>{' '}
+                  <span class="text-[var(--accent-cyan)]">192+ Devices (PCIe P2P / RoCEv2)</span>
+                </div>
+                <div>
+                  <span class="text-[var(--text-muted)]">VIRT_STACK:</span>{' '}
+                  <span class="text-[var(--text-primary)]">EPC/EPF, SMMUv3, SR-IOV, Gunyah</span>
+                </div>
+                <div>
+                  <span class="text-[var(--text-muted)]">RTOS_CORE:</span>{' '}
+                  <span class="text-[var(--text-primary)]">Hexagon/QuRT, ARM–DSP IPC</span>
+                </div>
+                <div>
+                  <span class="text-[var(--text-muted)]">SECURITY:</span>{' '}
+                  <span class="text-[var(--accent-amber)]">TrustZone, OP-TEE, MPU Weights</span>
+                </div>
+                <div>
+                  <span class="text-[var(--text-muted)]">AI_TOOLING:</span>{' '}
+                  <span class="text-[var(--accent-emerald)]">Agentic Crash-Dump Triage</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1 text-[11px] text-[var(--text-muted)]">
+                <span>Press <kbd class="rounded border border-[var(--border-subtle)] px-1 text-[var(--text-primary)]">⌘K</kbd> to query interactively</span>
+                <a href="#projects" class="text-[var(--accent-cyan)] hover:underline">
+                  ls projects →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry KPI Strip -->
+      <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {PROFILE.telemetry.map((item) => (
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
+            <div class="font-mono text-[10px] font-semibold tracking-widest text-[var(--text-muted)]">
+              {item.label}
+            </div>
+            <div class="mt-1 text-xl font-extrabold text-[var(--text-primary)] sm:text-2xl">
+              {item.value}
+            </div>
+            <div class="mt-0.5 text-xs text-[var(--accent-cyan)]">{item.detail}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Stack -->
+    <ArchitectureExplorer client:load />
+
+    <!-- Filterable Projects & Live GitHub Feed -->
+    <ProjectShowcase client:load />
+
+    <!-- Interactive Experience Timeline -->
+    <ExperienceTimeline client:load />
+
+    <!-- Skills & Certifications -->
+    <SkillsMatrix client:load />
+
+    <!-- Contact Section -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
+      <div class="rounded-3xl border border-[var(--border-glow)] bg-gradient-to-br from-[var(--bg-secondary)] to-[var(--bg-elevated)] p-6 sm:p-10">
+        <div class="grid gap-8 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-7">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--accent-cyan)]">
+              Get In Touch
+            </div>
+            <h2 class="mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+              Let’s Build High-Performance Systems Together
+            </h2>
+            <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              Open to deep-tech collaborations and conversations across AI accelerator firmware,
+              PCIe/RDMA scale-out, Linux kernel/virtualization, and agentic engineering tooling.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3 md:col-span-5">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              class="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+            >
+              <span>{PROFILE.email}</span>
+              <span class="font-mono text-xs text-[var(--accent-cyan)]">EMAIL →</span>
+            </a>
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+            >
+              <span>LinkedIn Profile</span>
+              <span class="font-mono text-xs text-[var(--accent-emerald)]">CONNECT →</span>
+            </a>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--border-glow)] hover:text-[var(--accent-cyan)]"
+            >
+              <span>github.com/{PROFILE.githubUsername}</span>
+              <span class="font-mono text-xs text-[var(--accent-amber)]">REPOS →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border-subtle)] py-8 text-center font-mono text-xs text-[var(--text-muted)]">
+    <div class="mx-auto max-w-6xl px-4">
+      &copy; {new Date().getFullYear()} {PROFILE.name} • Hosted statically on GitHub Pages • Built with Astro + React + Tailwind
+    </div>
+  </footer>
+</Layout>
