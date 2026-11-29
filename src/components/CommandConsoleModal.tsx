@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Terminal, X, ArrowRight, Sparkles } from 'lucide-react';
 import { PROFILE, SKILL_DOMAINS } from '../data/profile';
-import { CASE_STUDIES } from '../data/projects';
+import { WORK_CASE_STUDIES, GITHUB_PROJECTS } from '../data/projects';
 
 interface ConsoleLine {
   type: 'cmd' | 'out' | 'accent';
@@ -21,11 +21,11 @@ const INITIAL_LINES: ConsoleLine[] = [
 
 const QUICK_COMMANDS = [
   'whoami',
+  'ls work',
   'ls projects',
   'inspect roce',
   'inspect smmu',
   'inspect nxp',
-  'certs',
 ];
 
 export default function CommandConsoleModal() {
@@ -81,13 +81,14 @@ export default function CommandConsoleModal() {
       next.push(
         { type: 'out', text: 'Available commands:' },
         { type: 'out', text: '  whoami          — Role, tenure & location summary' },
-        { type: 'out', text: '  ls projects     — List case studies & GitHub repositories' },
+        { type: 'out', text: '  ls work         — List Qualcomm & NXP industry case studies' },
+        { type: 'out', text: '  ls projects     — List personal / open-source GitHub repositories' },
         { type: 'out', text: '  inspect roce    — PCIe P2P (192+ devices) & RDMA/RoCE KV-cache' },
         { type: 'out', text: '  inspect smmu    — AI200 Linux PCIe EPC/EPF, SMMUv3 & SR-IOV' },
         { type: 'out', text: '  inspect nxp     — i.MX8MM Immersiv3D, Jailhouse, BSP & OP-TEE' },
         { type: 'out', text: '  skills <topic>  — Filter technical stack (e.g. pcie, rtos, kernel)' },
         { type: 'out', text: '  certs           — List certifications & education' },
-        { type: 'out', text: '  goto <section>  — Jump to architecture | projects | experience | skills | contact' },
+        { type: 'out', text: '  goto <section>  — Jump to about | architecture | experience | projects | skills | contact' },
         { type: 'out', text: '  clear           — Reset terminal output' }
       );
     } else if (lower === 'whoami') {
@@ -96,11 +97,18 @@ export default function CommandConsoleModal() {
         { type: 'out', text: `Location: ${PROFILE.location} | GitHub: ${PROFILE.githubUsername}` },
         { type: 'out', text: PROFILE.summary }
       );
-    } else if (lower === 'ls projects') {
-      CASE_STUDIES.forEach((p, idx) => {
+    } else if (lower === 'ls work') {
+      WORK_CASE_STUDIES.forEach((p, idx) => {
         next.push({
           type: 'out',
-          text: `[0${idx + 1}] ${p.title} (${p.category}) — ${p.impact}`,
+          text: `[0${idx + 1}] (${p.company}) ${p.title} — ${p.impact}`,
+        });
+      });
+    } else if (lower === 'ls projects') {
+      GITHUB_PROJECTS.forEach((p, idx) => {
+        next.push({
+          type: 'out',
+          text: `[0${idx + 1}] ${p.name} (${p.language || 'Repo'}) — ${p.description}`,
         });
       });
     } else if (lower === 'inspect roce') {

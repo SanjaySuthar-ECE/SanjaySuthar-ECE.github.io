@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar';
 import CommandConsoleModal from '../components/CommandConsoleModal';
 import ArchitectureExplorer from '../components/ArchitectureExplorer';
-import ProjectShowcase from '../components/ProjectShowcase';
+import GitHubProjects from '../components/GitHubProjects';
 import ExperienceTimeline from '../components/ExperienceTimeline';
 import SkillsMatrix from '../components/SkillsMatrix';
 import { PROFILE } from '../data/profile';
@@ -142,14 +142,89 @@ import { PROFILE } from '../data/profile';
       </div>
     </section>
 
+    <!-- About Me Section -->
+    <section id="about" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 p-6 sm:p-8">
+        <div class="mb-2 font-mono text-xs uppercase tracking-widest text-[var(--accent-cyan)]">
+          About Me
+        </div>
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <h2 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              From Pre-Silicon Virtual Platforms to 192+ Device AI Fabrics
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              I'm Sanjay Suthar, a Lead Systems Software Engineer based in Bangalore with 8+ years of
+              hands-on ownership across the full hardware-software boundary—starting with Linux/QNX
+              BSPs, U-Boot, Jailhouse hypervisors, and OP-TEE on NXP i.MX platforms, and progressing
+              into production system software, Hexagon/QuRT firmware, PCIe/RDMA scale-out, and
+              SR-IOV virtualization across Qualcomm Cloud AI100, AI200, and AI250 accelerators.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Alongside low-level firmware and kernel bring-up, I build diagnostic automation,
+              neural network workload generators, and AI-assisted failure-triage tools to isolate
+              complex cross-layer hangs across RTL, firmware, and Linux drivers.
+            </p>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 lg:col-span-5">
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-cyan)]">
+                Current Focus
+              </div>
+              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
+                AI Accelerator Systems
+              </div>
+              <div class="mt-1 text-xs text-[var(--text-secondary)]">
+                NSP firmware, PCIe P2P, RDMA/RoCE KV-cache &amp; SR-IOV
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-emerald)]">
+                Open Source
+              </div>
+              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
+                Linux Kernel &amp; C Systems
+              </div>
+              <div class="mt-1 text-xs text-[var(--text-secondary)]">
+                Personal kernel labs &amp; systems tooling on GitHub
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-amber)]">
+                Education
+              </div>
+              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
+                B.E. Electronics &amp; Comm.
+              </div>
+              <div class="mt-1 text-xs text-[var(--text-secondary)]">
+                GTU Surat • GPA {PROFILE.education.gpa}
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-cyan)]">
+                AI Engineering
+              </div>
+              <div class="mt-1 text-sm font-bold text-[var(--text-primary)]">
+                Failure Triage &amp; Agents
+              </div>
+              <div class="mt-1 text-xs text-[var(--text-secondary)]">
+                Crash-dump correlation &amp; Claude/Codex debug automation
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Architecture Stack -->
     <ArchitectureExplorer client:load />
 
-    <!-- Filterable Projects & Live GitHub Feed -->
-    <ProjectShowcase client:load />
-
-    <!-- Interactive Experience Timeline -->
+    <!-- Work Experience & Production Case Studies (Qualcomm & NXP) -->
     <ExperienceTimeline client:load />
+
+    <!-- Personal & Open-Source GitHub Projects -->
+    <GitHubProjects client:load />
 
     <!-- Skills & Certifications -->
     <SkillsMatrix client:load />

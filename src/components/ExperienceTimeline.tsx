@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Briefcase, ChevronRight, MapPin, Calendar, ExternalLink } from 'lucide-react';
 import { EXPERIENCES } from '../data/profile';
+import WorkHighlights from './WorkHighlights';
 
 export default function ExperienceTimeline() {
   const [activeWorkstream, setActiveWorkstream] = useState<string>('control-data');
@@ -144,6 +145,8 @@ export default function ExperienceTimeline() {
           </div>
         ))}
       </div>
+
+      <WorkHighlights />
     </section>
   );
 }

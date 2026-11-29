@@ -1,27 +1,38 @@
-export interface ProjectCaseStudy {
+export interface WorkCaseStudy {
   slug: string;
+  company: 'Qualcomm India' | 'Picustech / NXP';
   title: string;
   category:
     | 'Scale-Out & PCIe'
     | 'Firmware & Bring-Up'
     | 'Virtualization & Security'
-    | 'Embedded & AI Tooling'
-    | 'Open Source';
+    | 'Embedded & AI Tooling';
   badge: string;
   impact: string;
   summary: string;
   architecture: string[];
   stack: string[];
-  repoUrl?: string;
   referenceUrl?: string;
   referenceLabel?: string;
   image?: string;
-  featured: boolean;
 }
 
-export const CASE_STUDIES: ProjectCaseStudy[] = [
+export interface GitHubProject {
+  id: number;
+  name: string;
+  description: string;
+  html_url: string;
+  language: string | null;
+  stargazers_count: number;
+  pushed_at: string;
+  highlights: string[];
+  tags: string[];
+}
+
+export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
   {
     slug: 'tensor-sliced-192-scale-out',
+    company: 'Qualcomm India',
     title: '192+ Device Tensor-Sliced Inference & Collective Fabric',
     category: 'Scale-Out & PCIe',
     badge: 'Qualcomm Cloud AI',
@@ -37,10 +48,10 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     referenceUrl: 'https://www.qualcomm.com/developer/software/cloud-ai-sdk',
     referenceLabel: 'Qualcomm Cloud AI SDK',
     image: '/images/scaleout-fabric.svg',
-    featured: true,
   },
   {
     slug: 'rdma-roce-kv-cache',
+    company: 'Qualcomm India',
     title: 'NIC-Agnostic RDMA/RoCE KV-Cache Scale-Out & Bring-Up',
     category: 'Scale-Out & PCIe',
     badge: 'Distributed Inference',
@@ -54,10 +65,10 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     ],
     stack: ['RDMA / RoCE', 'RC Queue Pairs', 'PCIe ATU', 'Doorbells', 'C'],
     image: '/images/scaleout-fabric.svg',
-    featured: true,
   },
   {
     slug: 'ai200-pcie-sriov-smmu',
+    company: 'Qualcomm India',
     title: 'AI200 Linux PCIe Endpoint, SMMUv3 & Gunyah SR-IOV Stack',
     category: 'Virtualization & Security',
     badge: 'AI200 Virtualization',
@@ -73,10 +84,10 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     referenceUrl: 'https://github.com/quic/gunyah-hypervisor',
     referenceLabel: 'Gunyah Hypervisor',
     image: '/images/virt-smmu-trust.svg',
-    featured: true,
   },
   {
     slug: 'ai200-secure-boot-model-isolation',
+    company: 'Qualcomm India',
     title: 'AI200 Secure Boot & Encrypted Model Execution',
     category: 'Virtualization & Security',
     badge: 'Firmware Trust',
@@ -90,10 +101,10 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     ],
     stack: ['ARM Root-of-Trust', 'Remoteproc', 'MPU Isolation', 'DMA', 'Firmware Security'],
     image: '/images/virt-smmu-trust.svg',
-    featured: false,
   },
   {
     slug: 'nsp-firmware-ipc-qemu',
+    company: 'Qualcomm India',
     title: 'Hexagon/QuRT NSP Firmware, ARM–DSP IPC & QEMU Simulator',
     category: 'Firmware & Bring-Up',
     badge: 'AI100 / 200 / 250',
@@ -107,10 +118,10 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     ],
     stack: ['Hexagon / QuRT', 'QEMU', 'Shared-Memory IPC', 'DMA', 'DDR ECC / RAS'],
     image: '/images/nsp-firmware-qemu.svg',
-    featured: true,
   },
   {
     slug: 'ai-crash-triage-tooling',
+    company: 'Qualcomm India',
     title: 'Crash-Dump Processing, Workload Gen & AI Failure Triage',
     category: 'Embedded & AI Tooling',
     badge: 'Diagnostics & AI',
@@ -124,10 +135,10 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     ],
     stack: ['Python', 'JTAG / TRACE32', 'GDB', 'AI Triage Agents', 'Claude / Codex'],
     image: '/images/nsp-firmware-qemu.svg',
-    featured: true,
   },
   {
     slug: 'nxp-imx8mm-immersiv3d-jailhouse',
+    company: 'Picustech / NXP',
     title: 'NXP i.MX8MM Immersiv3D Audio, Jailhouse & OP-TEE BSP',
     category: 'Embedded & AI Tooling',
     badge: 'NXP Embedded BSP',
@@ -141,38 +152,53 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     ],
     stack: ['NXP i.MX8MM', 'Jailhouse', 'OP-TEE', 'U-Boot / Yocto', 'V4L2 / ALSA'],
     image: '/images/imx-multimedia-bsp.svg',
-    featured: false,
   },
+];
+
+export const GITHUB_PROJECTS: GitHubProject[] = [
   {
-    slug: 'linux-kernel-lab',
-    title: 'linux-kernel-lab',
-    category: 'Open Source',
-    badge: 'GitHub Repo',
-    impact: 'Hands-on Linux device model & kernel driver experiments',
-    summary:
-      'Public kernel engineering workspace exploring Linux kernel fundamentals, device model abstractions, and driver experimentation.',
-    architecture: [
-      'Modular kernel lab exercises from basics to Linux Device Model internals',
-      'Reproducible build setup and experiment tracking',
+    id: 1,
+    name: 'linux-kernel-lab',
+    description:
+      'Hands-on Linux kernel engineering workspace covering kernel fundamentals, kobjects/sysfs, and the Linux Device Model.',
+    html_url: 'https://github.com/SanjaySuthar-ECE/linux-kernel-lab',
+    language: 'C',
+    stargazers_count: 0,
+    pushed_at: '2026-09-07T19:26:23Z',
+    highlights: [
+      '00_Basics & 01_Linux_Device_Model kernel module experiments',
+      'Reproducible build setup & session state tracking',
     ],
-    stack: ['C', 'Linux Kernel', 'Device Model', 'Makefile'],
-    repoUrl: 'https://github.com/SanjaySuthar-ECE/linux-kernel-lab',
-    featured: true,
+    tags: ['C', 'Linux Kernel', 'Device Model', 'Makefile'],
   },
   {
-    slug: 'programmable-library',
-    title: 'ProgrammableLibrary',
-    category: 'Open Source',
-    badge: 'GitHub Repo',
-    impact: 'Configurable, runtime-extensible C library architecture',
-    summary:
-      'Public C systems project focused on building a programmable, extensible library design with clean modular boundaries.',
-    architecture: [
+    id: 2,
+    name: 'ProgrammableLibrary',
+    description:
+      'Systems C project exploring a programmable, runtime-extensible library architecture with clean modular boundaries.',
+    html_url: 'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary',
+    language: 'C',
+    stargazers_count: 0,
+    pushed_at: '2020-10-10T14:27:34Z',
+    highlights: [
       'Pure C architecture designed for programmable behavioral hooks',
-      'Lightweight abstractions suited for systems and embedded targets',
+      'Zero-overhead modular design suited for embedded targets',
     ],
-    stack: ['C', 'Systems Design', 'Modular API'],
-    repoUrl: 'https://github.com/SanjaySuthar-ECE/ProgrammableLibrary',
-    featured: false,
+    tags: ['C', 'Systems Design', 'Modular API'],
+  },
+  {
+    id: 3,
+    name: 'SanjaySuthar-ECE.github.io',
+    description:
+      'This interactive static systems portfolio built with Astro, React Islands, and Tailwind CSS—hosted free on GitHub Pages.',
+    html_url: 'https://github.com/SanjaySuthar-ECE/SanjaySuthar-ECE.github.io',
+    language: 'TypeScript',
+    stargazers_count: 0,
+    pushed_at: '2026-11-29T18:13:00Z',
+    highlights: [
+      'Interactive Systems Console (⌘K), Architecture Explorer & Printable Resume',
+      'Automated CI/CD deployment via GitHub Actions',
+    ],
+    tags: ['Astro', 'React', 'TypeScript', 'Tailwind CSS'],
   },
 ];

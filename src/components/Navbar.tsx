@@ -46,15 +46,18 @@ export default function Navbar() {
           </div>
         </a>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-[var(--text-secondary)] md:flex">
+        <nav className="hidden items-center gap-5 text-sm font-medium text-[var(--text-secondary)] md:flex">
+          <a href="#about" className="transition hover:text-[var(--accent-cyan)]">
+            About
+          </a>
           <a href="#architecture" className="transition hover:text-[var(--accent-cyan)]">
             Architecture
           </a>
-          <a href="#projects" className="transition hover:text-[var(--accent-cyan)]">
-            Projects
-          </a>
           <a href="#experience" className="transition hover:text-[var(--accent-cyan)]">
             Experience
+          </a>
+          <a href="#projects" className="transition hover:text-[var(--accent-cyan)]">
+            GitHub Projects
           </a>
           <a href="#skills" className="transition hover:text-[var(--accent-cyan)]">
             Skills
