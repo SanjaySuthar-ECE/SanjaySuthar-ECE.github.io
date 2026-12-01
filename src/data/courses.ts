@@ -308,38 +308,72 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
           {
             id: 'kobject-kset-ktype',
             number: '05',
-            title: 'The Core Trio: kobject, kset & ktype',
+            title: 'Kobject Hierarchy, Kset Containers & Sysfs',
             duration: '9 min read',
             sourceFile: '01_Linux_Device_Model/README.md',
             sourceFileUrl:
               'https://github.com/SanjaySuthar-ECE/linux-kernel-lab/blob/master/01_Linux_Device_Model/README.md',
             conceptSummary:
-              'Even though Linux is written in C, the Linux Device Model uses an object-oriented design built around kobject, kset, and ktype to track every device and export it cleanly to /sys.',
+              'Even though Linux is written in C, the Linux Device Model uses an object-oriented tree (kobject, kset, and ktype) to manage power order, hotplugging, and export hardware cleanly to /sys.',
             image: {
               src: '/images/courses/lkl-kobject-sysfs.svg',
-              alt: 'Sysfs /sys directory tree mapped to Linux ksets and kobjects',
-              caption: 'Figure 3.1 — How Linux Device Model ksets and kobjects map onto /sys directories',
+              alt: '3.1 The Kobject hierarchy tree: Root /sys branching into bus/ kset (pci/, usb/), class/ kset, and devices/ kset (soc0/ -> pcie-controller/ -> nvme0/)',
+              caption: '3. Architecture Diagrams — 3.1 The Kobject hierarchy (/sys tree)',
+            },
+            diagram: {
+              title: '3.1 The Kobject Hierarchy Tree Paths',
+              steps: [
+                {
+                  label: 'Root /sys -> bus/ kset',
+                  detail: 'Contains bus ksets such as pci/ and usb/ organizing every bus type.',
+                },
+                {
+                  label: 'Root /sys -> class/ kset',
+                  detail: 'Groups logical device classes like block/ or net/ regardless of physical bus.',
+                },
+                {
+                  label: 'Root /sys -> devices/ kset',
+                  detail: 'Physical topology: soc0/ kobject -> pcie-controller/ kobject -> nvme0/ kobject.',
+                },
+                {
+                  label: 'Safe Power Management Order',
+                  detail: 'Kernel traverses child nvme0/ before suspending parent pcie-controller/ controller.',
+                },
+              ],
             },
             sections: [
               {
-                heading: 'Mapping hardware trees for power and hotplug',
-                body: 'Before Linux 2.6, the kernel lacked a unified hardware dependency tree—so suspending a PCIe controller while an NVMe drive underneath was still busy could fail. LDM solved this with three core primitives:',
+                heading: '1. Introduction & The "Why"',
+                body: 'Before the 2.6 kernel, Linux had no unified way to represent hardware dependencies—so power management risked suspending a PCIe controller while an NVMe drive underneath was still active. LDM provides one unified hardware tree for power sequencing, dynamic hotplugging, and /sys visibility.',
+              },
+              {
+                heading: '2. Core Building Blocks: kobject, kset, and ktype',
+                body: 'At the heart of LDM are three C structures working together like an object model:',
                 bullets: [
-                  'kobject: The base object providing kref reference counting and parent/child links. Every kobject corresponds to a directory in /sys.',
-                  'kset: A container grouping related kobjects (like /sys/bus/pci or /sys/class/block).',
-                  'ktype: Defines default sysfs attributes and the release() callback when reference count drops to 0.',
+                  '2.1 kobject (Kernel Object): Base refcounted object (kref) with parent/child links. Every kobject maps to exactly one directory in /sys.',
+                  '2.2 kset: A collection/container of similar kobjects (such as the block kset), which itself appears as a directory in sysfs.',
+                  '2.3 ktype: Defines sysfs attributes and the release() destructor called when reference count reaches zero.',
+                ],
+              },
+              {
+                heading: '4. Sysfs: The Window into the LDM',
+                body: 'Sysfs (/sys) is an in-memory virtual filesystem exposing the kobject tree directly to user space:',
+                bullets: [
+                  'Directories represent kobjects (e.g., /sys/bus/pci/devices/0000:01:00.0/).',
+                  'Files (Attributes) trigger kernel show() on reads and store() on writes (e.g., .../vendor).',
+                  'Symlinks express relationships linking devices back to bound drivers or physical PCI parents.',
                 ],
               },
             ],
             keyTakeaways: [
               'Every directory inside /sys corresponds directly to an in-kernel kobject.',
-              'Sysfs files expose kernel state cleanly to user space via show() and store() callbacks.',
+              'The devices/ -> soc0/ -> pcie-controller/ -> nvme0/ hierarchy guarantees safe suspend/resume ordering.',
             ],
           },
           {
             id: 'bus-device-driver',
             number: '06',
-            title: 'The Bus–Device–Driver Matchmaking Triangle',
+            title: '3.2 The Bus, Device, and Driver Triangle & DTB',
             duration: '10 min read',
             sourceFile: '01_Linux_Device_Model/README.md',
             sourceFileUrl:
@@ -348,39 +382,47 @@ export const REPO_COURSES: Record<string, RepoCourse> = {
               'Devices and drivers do not connect directly—both register with a Bus subsystem, which matches them automatically and calls driver->probe().',
             image: {
               src: '/images/courses/lkl-bus-match.svg',
-              alt: 'Bus–Device–Driver matchmaking triangle showing bus_type->match() triggering driver->probe()',
-              caption: 'Figure 3.2 — Bus–Device–Driver matchmaking triangle in the Linux Device Model',
+              alt: '3.2 The Bus, Device, and Driver Triangle sequence diagram showing device_register, driver_register, bus_type->match, and driver->probe',
+              caption: '3. Architecture Diagrams — 3.2 The Bus, Device, and Driver Triangle',
             },
             diagram: {
-              title: 'How Linux Binds a Device to a Driver',
+              title: '3.2 Sequence: How a Bus Binds Device & Driver',
               steps: [
                 {
-                  label: '1. device_register()',
-                  detail: 'Hardware or DTB parser registers a device on a Bus (e.g., Vendor=0x8086, or DT compatible string).',
+                  label: '1–2. device_register()',
+                  detail: 'Hardware device (e.g., Vendor=0x8086, Dev=0x0123) registers on the Bus device list.',
                 },
                 {
-                  label: '2. driver_register()',
-                  detail: 'Kernel driver registers the table of Device IDs or compatible strings it knows how to drive.',
+                  label: '3–4. driver_register()',
+                  detail: 'Driver (e.g., nvme.ko handling Vendor=0x8086) registers on the Bus driver list.',
                 },
                 {
-                  label: '3. bus_type->match()',
-                  detail: 'Whenever a new device or driver arrives, the Bus compares IDs to see if they pair.',
+                  label: '5. bus_type->match()',
+                  detail: 'The Bus compares Device IDs or DT compatible strings and confirms a match.',
                 },
                 {
-                  label: '4. driver->probe(device)',
-                  detail: 'Once matched, the Bus invokes probe() so the driver maps MMIO/BARs, allocates DMA, and sets up IRQs.',
+                  label: '6. driver->probe(device)',
+                  detail: 'Bus invokes probe() so the driver maps MMIO/BARs, sets up IRQs, and allocates DMA.',
                 },
               ],
             },
             sections: [
               {
-                heading: 'Self-enumerating buses vs. ARM64 platform_bus',
-                body: 'On x86 PCIe systems, hardware responds to configuration reads so the PCI core creates devices dynamically. On ARM64 SoCs, Linux parses the Device Tree Blob (DTB) at boot, converts hardware nodes into platform_device objects on platform_bus, and matches drivers by compatible strings.',
+                heading: '5. ARM64 Context & Device Trees',
+                body: 'While x86 PCI buses self-enumerate hardware by probing configuration space, ARM SoCs (such as i.MX or Qualcomm chips) rely on non-discoverable memory-mapped (MMIO) peripherals described in a Device Tree Blob (DTB):',
+                bullets: [
+                  'The kernel parses the DTB at boot and converts nodes into platform_device structures.',
+                  'It registers them onto platform_bus, where LDM matches platform_drivers via compatible strings.',
+                ],
+              },
+              {
+                heading: 'Up Next: Custom Virtual AI Bus Assignment',
+                body: 'The next lab hands-on milestone builds a Custom Virtual AI Bus kernel module that registers dummy AI devices onto it and exposes their internal state through Sysfs attributes.',
               },
             ],
             keyTakeaways: [
-              'Buses act as the matchmaker between hardware descriptions (devices) and driver code.',
-              'Reading /sys/bus/... lets you inspect bound devices, drivers, and sysfs attributes at runtime.',
+              'Buses act as the matchmaker decoupling hardware descriptions from driver code.',
+              'On ARM64 SoCs, DTB nodes become platform_devices matched by compatible strings.',
             ],
           },
         ],
